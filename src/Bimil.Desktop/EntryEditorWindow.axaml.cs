@@ -172,7 +172,7 @@ internal partial class EntryEditorWindow : Window {
         };
 
         buttonCopy.Click += (sender, args) => {
-            Helper.SetClipboardText(control.Text, Clipboard);
+            ClipboardHelper.SetText(control.Text, Clipboard);
         };
 
         return control;
@@ -214,7 +214,7 @@ internal partial class EntryEditorWindow : Window {
         };
 
         buttonCopy.Click += (sender, args) => {
-            Helper.SetClipboardText(control.Text, Clipboard);
+            ClipboardHelper.SetSensitiveText(control.Text, Clipboard);
         };
 
         return control;
@@ -245,7 +245,7 @@ internal partial class EntryEditorWindow : Window {
         };
 
         buttonCopy.Click += (sender, args) => {
-            Helper.SetClipboardText(control.Text, Clipboard);
+            ClipboardHelper.SetText(control.Text, Clipboard);
         };
 
         control.TextChanged += (_, _) => {
@@ -303,7 +303,7 @@ internal partial class EntryEditorWindow : Window {
 
         buttonCopy.Click += (sender, args) => {
             var otp = AvaloniaHelpers.GetOtp(this, Otp.ConvertSecretFromBase32(control.Text));
-            Helper.SetClipboardText(otp.GetCodeAsText(), Clipboard);
+            ClipboardHelper.SetText(otp.GetCodeAsText(), Clipboard);
         };
 
         control.TextChanged += (_, _) => {

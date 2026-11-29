@@ -168,7 +168,7 @@ internal partial class PasswordGeneratorWindow : Window {
     }
 
     public async void btnCopy_Click(object sender, RoutedEventArgs e) {
-        Helper.SetClipboardText(txtPassword.Text, Clipboard);
+        ClipboardHelper.SetSensitiveText(txtPassword.Text, Clipboard);
     }
 
     #endregion Buttons

@@ -13,6 +13,34 @@ internal class Settings {
 
 
     [Category("Behavior")]
+    [DisplayName("Auto-clear clipboard")]
+    [Description("If true, clipboard will be auto-cleared after some time.")]
+    [DefaultValue(false)]
+    public bool ClipboardAutoClear {
+        get { return Config.Read("ClipboardAutoClear", FindDefault<bool>(nameof(ClipboardAutoClear))); }
+        set { Config.Write("ClipboardAutoClear", value); }
+    }
+
+    [Category("Behavior")]
+    [DisplayName("Auto-clear only sensitive data")]
+    [Description("If true, only sensitive data (such as password) is to be auto-clear from clipboard.")]
+    [DefaultValue(true)]
+    public bool ClipboardAutoClearOnlySensitive {
+        get { return Config.Read("ClipboardAutoClearOnlySensitive", FindDefault<bool>(nameof(ClipboardAutoClearOnlySensitive))); }
+        set { Config.Write("ClipboardAutoClearOnlySensitive", value); }
+    }
+
+    [Category("Behavior")]
+    [DisplayName("Auto-clear clipboard timeout")]
+    [Description("Time in seconds for clipboard to clear; if zero, there will be no auto-clear.")]
+    [Range(10, 3600)]
+    [DefaultValue(30)]
+    public int ClipboardAutoClearTimeout {
+        get { return LimitBetween(Config.Read("AutoClearClipboardTimeout", FindDefault<int>(nameof(ClipboardAutoClearTimeout))), minValue: 10, maxValue: 3600); }
+        set { Config.Write("AutoClearClipboardTimeout", LimitBetween(value, minValue: 10, maxValue: 3600)); }
+    }
+
+    [Category("Behavior")]
     [DisplayName("Close on escape")]
     [Description("Gets/sets if main window should be closed when Escape key is pressed.")]
     [DefaultValue(false)]
@@ -165,33 +193,6 @@ internal class Settings {
     // public static bool AutoCloseSave {
     //     get { return Config.Read("AutoCloseSave", true); }
     //     set { Config.Write("AutoCloseSave", value); }
-    // }
-
-    // [Category("Behavior")]
-    // [DisplayName("Auto-clear clipboard")]
-    // [Description("Time in seconds for clipboard to clear.")]
-    // [DefaultValue(30)]
-    // public static int AutoClearClipboardTimeout {
-    //     get { return LimitBetween(Config.Read("AutoClearClipboardTimeout", 30), minValue: 10, maxValue: 3600, allowZero: true); }
-    //     set { Config.Write("AutoClearClipboardTimeout", LimitBetween(value, minValue: 10, maxValue: 3600, allowZero: true)); }
-    // }
-
-    // [Category("Behavior")]
-    // [DisplayName("Auto-clear after paste")]
-    // [Description("If true, data will be removed from clipboard after paste. Valid only if also clipboard timeout is set.")]
-    // [DefaultValue(true)]
-    // public static bool AutoClearClipboardAfterPaste {
-    //     get { return Config.Read("AutoClearClipboardAfterPaste", true); }
-    //     set { Config.Write("AutoClearClipboardAfterPaste", value); }
-    // }
-
-    // [Category("Behavior")]
-    // [DisplayName("Auto-clear only sensitive data")]
-    // [Description("If true, only sensitive data (such as password or two factor keys) is to be auto-clear from clipboard.")]
-    // [DefaultValue(false)]
-    // public static bool AutoClearClipboardForSensitiveDataOnly {
-    //     get { return Config.Read("AutoClearClipboardForSensitiveDataOnly", false); }
-    //     set { Config.Write("AutoClearClipboardForSensitiveDataOnly", value); }
     // }
 
     // [Category("Behavior")]
