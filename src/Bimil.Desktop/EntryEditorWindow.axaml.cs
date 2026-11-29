@@ -413,22 +413,6 @@ internal partial class EntryEditorWindow : Window {
             if (!Filtering.IsFieldAppendable(field)) { continue; }
 
             switch (field.Type) {
-                case FieldType.UserName: {
-                        if (field is TextField textField) {
-                            var control = AddPlainText(textField, IsReadOnly);
-                            AvaloniaHelpers.RegisterForAlternateFont(control);
-                        }
-                    }
-                    break;
-
-                case FieldType.Password: {
-                        if (field is TextField textField) {
-                            var control = AddPasswordText(textField, IsReadOnly);
-                            AvaloniaHelpers.RegisterForAlternateFont(control);
-                        }
-                    }
-                    break;
-
                 case FieldType.Url: {
                         if (field is TextField textField) {
                             AddUrlText(textField, defaultProtocol: "http", IsReadOnly);
@@ -469,7 +453,10 @@ internal partial class EntryEditorWindow : Window {
 
                 default: {
                         if (field is TextField textField) {
-                            AddUnknownText(textField, IsReadOnly);
+                            var control = textField.IsSensitive
+                                            ? AddPasswordText(textField, IsReadOnly)
+                                            : AddPlainText(textField, IsReadOnly);
+                            AvaloniaHelpers.RegisterForAlternateFont(control);
                         }
                     }
                     break;
