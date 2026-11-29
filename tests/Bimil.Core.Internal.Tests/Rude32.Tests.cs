@@ -90,6 +90,20 @@ public class Rude32Tests {
             Assert.AreEqual(actual.Length, bytesWritten);
             Assert.AreSequenceEqual(actual, bytes);
         }
+
+        // with spaces
+        {
+            var actual = new byte[bytes.Length];
+            Assert.IsTrue(Rude32.TryFromString("\t" + text + " ", actual, out var bytesWritten));
+            Assert.AreEqual(actual.Length, bytesWritten);
+            Assert.AreSequenceEqual(actual, bytes);
+        }
+        {
+            var actual = new byte[bytes.Length];
+            Assert.IsTrue(Rude32.TryFromString(Encoding.ASCII.GetBytes("\t" + text + " "), actual, out var bytesWritten));
+            Assert.AreEqual(actual.Length, bytesWritten);
+            Assert.AreSequenceEqual(actual, bytes);
+        }
     }
 
     [TestMethod]
@@ -169,6 +183,20 @@ public class Rude32Tests {
             Assert.AreEqual(actual.Length, bytesWritten);
             Assert.AreSequenceEqual(actual, bytes);
         }
+
+        //with spaces
+        {
+            var actual = new byte[bytes.Length];
+            Assert.IsTrue(Rude32.TryFromString(" " + text + "\t", actual, out var bytesWritten));
+            Assert.AreEqual(actual.Length, bytesWritten);
+            Assert.AreSequenceEqual(actual, bytes);
+        }
+        {
+            var actual = new byte[bytes.Length];
+            Assert.IsTrue(Rude32.TryFromString(Encoding.ASCII.GetBytes(" " + text + "\t"), actual, out var bytesWritten));
+            Assert.AreEqual(actual.Length, bytesWritten);
+            Assert.AreSequenceEqual(actual, bytes);
+        }
     }
 
     [TestMethod]
@@ -187,6 +215,24 @@ public class Rude32Tests {
         Assert.IsFalse(Rude32.TryToString(bytes, chars, out var charsWritten));
         Assert.AreEqual("000", new string(chars));
         Assert.AreEqual(3, charsWritten);
+    }
+
+    [TestMethod]
+    [DataRow("a", 0)]
+    [DataRow("bbb", 1)]
+    [DataRow("cccc", 2)]
+    [DataRow("dddddd", 3)]
+    [DataRow("eeeeeee", 4)]
+    public void Rude32_TooShort(string text, int expectedWritten) {
+        Assert.IsFalse(Rude32.TryFromString(text, out _));
+        {
+            Assert.IsFalse(Rude32.TryFromString(text, new byte[text.Length], out var bytesWritten));
+            Assert.AreEqual(expectedWritten, bytesWritten);
+        }
+        {
+            Assert.IsFalse(Rude32.TryFromString(Encoding.ASCII.GetBytes(text), new byte[text.Length], out var bytesWritten));
+            Assert.AreEqual(expectedWritten, bytesWritten);
+        }
     }
 
 }

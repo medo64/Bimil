@@ -395,9 +395,9 @@ internal static class Rude32 {
             }
         }
         bytesWritten = dstIndex;
+        if (level >= 5) { return false; }  // too short
+
         var checksum = level switch {
-            0 => 0,
-            1 => 0,
             2 => reservoir & 0b11,
             3 => reservoir & 0b111,
             4 => reservoir & 0b1111,
@@ -474,9 +474,9 @@ internal static class Rude32 {
             }
         }
         bytesWritten = dstIndex;
+        if (level >= 5) { return false; }  // too short
+
         var checksum = level switch {
-            0 => 0,
-            1 => 0,
             2 => reservoir & 0b11,
             3 => reservoir & 0b111,
             4 => reservoir & 0b1111,
