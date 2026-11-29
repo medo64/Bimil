@@ -11,13 +11,16 @@ internal partial class OptionsWindow : Window {
     public OptionsWindow() {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
-        AutoCloseHelper.RegisterWindow(this, okButton: null, btnClose_Click);
+        AutoCloseHelper.RegisterWindow(this, okButton: null, btnCancel_Click);
 
         LoadState();
         chbLoadLast.IsCheckedChanged += (sender, e) => { if (chbLoadLast.IsChecked == true) { chbShowStart.IsChecked = false; } };
         chbShowStart.IsCheckedChanged += (sender, e) => { if (chbShowStart.IsChecked == true) { chbLoadLast.IsChecked = false; } };
+        btnDefaults.Click += btnDefaults_Click;
+        btnOk.Click += btnOk_Click;
+        btnCancel.Click += btnCancel_Click;
 
-        AvaloniaHelpers.FocusControl(btnClose);
+        AvaloniaHelpers.FocusControl(btnCancel);
 
         // Behavior
         SetTooltip(chbCloseOnEscape, nameof(Settings.Current.CloseOnEscape));
@@ -32,12 +35,12 @@ internal partial class OptionsWindow : Window {
         // Two-factor
         SetTooltip(chbUseNtp, nameof(Settings.Current.AlwaysUseNtpForTwoFactor));
         SetTooltip(txtNtpServer, nameof(Settings.Current.NtpServer));
-    }
+     }
 
     protected override async void OnKeyDown(KeyEventArgs e) {
         switch ((e.KeyModifiers, e.Key)) {
             case (KeyModifiers.None, Key.Escape):
-                btnClose_Click(null!, null!);
+                btnCancel_Click(null!, null!);
                 break;
 
             case (KeyModifiers.Control, Key.OemComma):
@@ -74,22 +77,11 @@ internal partial class OptionsWindow : Window {
     }
 
     public void btnDefaults_Click(object? sender, RoutedEventArgs e) {
-        // Behavior
-        chbCloseOnEscape.IsChecked = Settings.FindDefault<bool>(nameof(Settings.Current.CloseOnEscape));
-        chbLoadLast.IsChecked = Settings.FindDefault<bool>(nameof(Settings.Current.LoadLast));
-        chbShowStart.IsChecked = Settings.FindDefault<bool>(nameof(Settings.Current.ShowStart));
-        chbSyncPrimaryClipboard.IsChecked = Settings.FindDefault<bool>(nameof(Settings.Current.SyncPrimaryClipboard));
-
-        // UI
-        cmbTheme.SelectedIndex = (int)Settings.FindDefault<Settings.ThemeVariant>(nameof(Settings.Current.Theme));
-        chbEditableByDefault.IsChecked = Settings.FindDefault<bool>(nameof(Settings.Current.EditableByDefault));
-
-        // Two-factor
-        chbUseNtp.IsChecked = Settings.FindDefault<bool>(nameof(Settings.Current.AlwaysUseNtpForTwoFactor));
-        txtNtpServer.Text = Settings.FindDefault<string>(nameof(Settings.Current.NtpServer));
+        Settings.ResetToDefaults();
+        Close(true);
     }
 
-    public void btnSave_Click(object? sender, RoutedEventArgs e) {
+    public void btnOk_Click(object? sender, RoutedEventArgs e) {
         // Behavior
         Settings.Current.CloseOnEscape = chbCloseOnEscape.IsChecked!.Value;
         Settings.Current.LoadLast = chbLoadLast.IsChecked!.Value;
@@ -104,11 +96,11 @@ internal partial class OptionsWindow : Window {
         Settings.Current.AlwaysUseNtpForTwoFactor = chbUseNtp.IsChecked ?? false;
         Settings.Current.NtpServer = txtNtpServer.Text ?? "";
 
-        Close();
+        Close(true);
     }
 
-    public void btnClose_Click(object? sender, RoutedEventArgs e) {
-        Close();
+    public void btnCancel_Click(object? sender, RoutedEventArgs e) {
+        Close(false);
     }
 
 

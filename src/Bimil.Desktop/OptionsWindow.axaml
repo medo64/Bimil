@@ -83,11 +83,11 @@
 
         <DockPanel Margin="0 11 0 0" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" LastChildFill="true">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                <Button Content="_Defaults" Click="btnDefaults_Click" />
+                <Button Content="_Defaults" Name="btnDefaults" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right" Spacing="7">
-                <Button Content="_Save" Click="btnSave_Click" />
-                <Button Content="_Cancel" Click="btnClose_Click" Name="btnClose" />
+                <Button Content="_OK" Name="btnOk" />
+                <Button Content="_Cancel" Name="btnCancel" />
             </StackPanel>
         </DockPanel>
     </DockPanel>

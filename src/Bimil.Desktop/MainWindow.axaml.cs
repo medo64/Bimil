@@ -518,17 +518,18 @@ internal partial class MainWindow : Window {
 
     public async void mnuAppOptions_Click(object? sender, RoutedEventArgs e) {
         var frm = new OptionsWindow();
-        await frm.ShowDialog(this);
-        switch (Settings.Current.Theme) {
-            case Settings.ThemeVariant.Dark:
-                AppAvalonia.Current!.RequestedThemeVariant = ThemeVariant.Dark;
-                break;
-            case Settings.ThemeVariant.Light:
-                AppAvalonia.Current!.RequestedThemeVariant = ThemeVariant.Light;
-                break;
-            default:
-                AppAvalonia.Current!.RequestedThemeVariant = ThemeVariant.Default;
-                break;
+        if (await frm.ShowDialog<bool>(this)) {
+            switch (Settings.Current.Theme) {
+                case Settings.ThemeVariant.Dark:
+                    AppAvalonia.Current!.RequestedThemeVariant = ThemeVariant.Dark;
+                    break;
+                case Settings.ThemeVariant.Light:
+                    AppAvalonia.Current!.RequestedThemeVariant = ThemeVariant.Light;
+                    break;
+                default:
+                    AppAvalonia.Current!.RequestedThemeVariant = ThemeVariant.Default;
+                    break;
+            }
         }
     }
 
