@@ -11,6 +11,7 @@ internal partial class GroupRenameWindow : Window {
     public GroupRenameWindow(string group, Document document) {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
+        AutoCloseHelper.RegisterWindow(this, btnOk_Click, btnCancel_Click);
 
         NewGroup = group;
         Document = document;

@@ -11,6 +11,7 @@ internal partial class EntryTemplateWindow : Window {
     public EntryTemplateWindow() {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
+        AutoCloseHelper.RegisterWindow(this, btnOk_Click, btnCancel_Click);
 
         cmbTemplates.Items.Add(new ItemEnvelope(
             "User name and password",

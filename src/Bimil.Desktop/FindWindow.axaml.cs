@@ -12,7 +12,7 @@ internal partial class FindWindow : Window {
     public FindWindow(Document document) {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
-        AvaloniaHelpers.FocusControl(txtFilter);
+        AutoCloseHelper.RegisterWindow(this, okButton: null, cancelButton: null);
 
         Document = document;
 
@@ -20,6 +20,8 @@ internal partial class FindWindow : Window {
         chbSearchSensitive.IsCheckedChanged += (_, _) => { ReplenishEntries(); };
         btnClose.Click += (_, _) => { Close(); };
         lsbEntries.DoubleTapped += (_, _) => { lsbEntries_DoubleTapped(); };
+
+        AvaloniaHelpers.FocusControl(txtFilter);
     }
 
     protected override void OnKeyDown(KeyEventArgs e) {

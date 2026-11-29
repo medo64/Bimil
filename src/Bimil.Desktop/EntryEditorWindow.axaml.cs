@@ -16,6 +16,8 @@ internal partial class EntryEditorWindow : Window {
 
     public EntryEditorWindow(EntryRecord entry, bool startReadonly, Document document) {
         InitializeComponent();
+        AutoCloseHelper.RegisterWindow(this, btnOk_Click, btnCancel_Click);
+
         Entry = (EntryRecord)entry.Clone();
         IsReadOnly = startReadonly || document.IsReadOnly;
         Document = document;

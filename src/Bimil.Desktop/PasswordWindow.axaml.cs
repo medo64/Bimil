@@ -23,6 +23,7 @@ internal partial class PasswordWindow : Window {
     private PasswordWindow(string title, PasswordWindowType type) {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
+        AutoCloseHelper.RegisterWindow(this, okButton: null, btnCancel_Click );
 
         Title = title;
 
@@ -110,7 +111,7 @@ internal partial class PasswordWindow : Window {
         txtPasswordCompare.RevealPassword = !txtPasswordCompare.RevealPassword;
     }
 
-    public void btnCancel_Click(object sender, RoutedEventArgs e) {
+    public void btnCancel_Click(object? sender, RoutedEventArgs e) {
         Close();
     }
 

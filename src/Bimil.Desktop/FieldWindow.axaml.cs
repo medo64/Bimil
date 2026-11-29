@@ -11,6 +11,7 @@ internal partial class FieldWindow : Window {
     public FieldWindow(Field? field = null) {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
+        AutoCloseHelper.RegisterWindow(this, btnOk_Click, btnCancel_Click);
 
         ItemEnvelope? selectedItem = null;
 

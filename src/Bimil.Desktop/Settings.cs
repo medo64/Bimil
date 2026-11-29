@@ -13,6 +13,42 @@ internal class Settings {
 
 
     [Category("Behavior")]
+    [DisplayName("Auto-close")]
+    [Description("If true, windows will be closed after timeout.")]
+    [DefaultValue(true)]
+    public bool AutoClose {
+        get { return Config.Read("AutoClose", FindDefault<bool>(nameof(AutoClose))); }
+        set { Config.Write("AutoClose", value); }
+    }
+
+    [Category("Behavior")]
+    [DisplayName("Auto-close save")]
+    [Description("If true, edited items will be automatically saved when auto-close gets activated.")]
+    [DefaultValue(true)]
+    public bool AutoCloseSave {
+        get { return Config.Read("AutoCloseSave", FindDefault<bool>(nameof(AutoCloseSave))); }
+        set { Config.Write("AutoCloseSave", value); }
+    }
+
+    [Category("Behavior")]
+    [DisplayName("Auto-close window timeout")]
+    [Description("Time in seconds for item window to automatically close if left unattended.")]
+    [DefaultValue(120)]
+    public int AutoCloseWindowTimeout {
+        get { return LimitBetween(Config.Read("AutoCloseWindowTimeout", FindDefault<int>(nameof(AutoCloseWindowTimeout))), minValue: 30, maxValue: 3600); }
+        set { Config.Write("AutoCloseWindowTimeout", LimitBetween(value, minValue: 30, maxValue: 3600)); }
+    }
+
+    [Category("Behavior")]
+    [DisplayName("Auto-close application timeout")]
+    [Description("Time in seconds for main window to automatically close if it loses focus. Value 0 disables auto-close.")]
+    [DefaultValue(900)]
+    public int AutoCloseApplicationTimeout {
+        get { return LimitBetween(Config.Read("AutoCloseApplicationTimeout", FindDefault<int>(nameof(AutoCloseApplicationTimeout))), minValue: 30, maxValue: 3600); }
+        set { Config.Write("AutoCloseApplicationTimeout", LimitBetween(value, minValue: 30, maxValue: 3600)); }
+    }
+
+    [Category("Behavior")]
     [DisplayName("Auto-clear clipboard")]
     [Description("If true, clipboard will be auto-cleared after some time.")]
     [DefaultValue(false)]
@@ -167,34 +203,6 @@ internal class Settings {
     }
 
 
-
-    // [Category("Behavior")]
-    // [DisplayName("Auto-close application timeout")]
-    // [Description("Time in seconds for main window to automatically close if it loses focus. Value 0 disables auto-close.")]
-    // [DefaultValue(900)]
-    // public static int AutoCloseTimeout {
-    //     get { return LimitBetween(Config.Read("AutoCloseTimeout", 900), minValue: 10, maxValue: 3600, allowZero: true); }
-    //     set { Config.Write("AutoCloseTimeout", LimitBetween(value, minValue: 10, maxValue: 3600, allowZero: true)); }
-    // }
-
-    // [Category("Behavior")]
-    // [DisplayName("Auto-close window timeout")]
-    // [Description("Time in seconds for item window to automatically close if it loses focus. Value 0 disables auto-close. Note that auto-close will cancel any edit in progress.")]
-    // [DefaultValue(120)]
-    // public static int AutoCloseItemTimeout {
-    //     get { return LimitBetween(Config.Read("AutoCloseItemTimeout", 120), minValue: 10, maxValue: 3600, allowZero: true); }
-    //     set { Config.Write("AutoCloseItemTimeout", LimitBetween(value, minValue: 10, maxValue: 3600, allowZero: true)); }
-    // }
-
-    // [Category("Behavior")]
-    // [DisplayName("Auto-close save")]
-    // [Description("If true, edited items will be automatically saved when auto-close gets activated.")]
-    // [DefaultValue(true)]
-    // public static bool AutoCloseSave {
-    //     get { return Config.Read("AutoCloseSave", true); }
-    //     set { Config.Write("AutoCloseSave", value); }
-    // }
-
     // [Category("Behavior")]
     // [DisplayName("Show common password warnings")]
     // [Description("If true, warning will be shown if a password similar to common is used.")]
@@ -281,166 +289,166 @@ internal class Settings {
 
     internal static class PasswordGenerator {
 
-        public enum GeneratorKind {
-            Classic, Word, Triplet
-        }
+    public enum GeneratorKind {
+        Classic, Word, Triplet
+    }
 
-        public static GeneratorKind Kind {  // maybe change to proper enum later
-            get {
-                var configValue = Config.Read("PasswordGenerator/Kind", "Classic");
-                if (Enum.TryParse<GeneratorKind>(configValue, ignoreCase: true, out var kind)) {
-                    return kind;
-                } else {
-                    return GeneratorKind.Classic;
-                }
-            }
-            set { Config.Write("PasswordGenerator/Kind", value.ToString()); }
-        }
-
-
-        internal static class Classic {
-
-            public static bool IncludeLowercaseLetters {
-                get { return Config.Read("PasswordGenerator/Classic/IncludeLowercaseLetters", true); }
-                set { Config.Write("PasswordGenerator/Classic/IncludeLowercaseLetters", value); }
-            }
-
-            public static bool IncludeUppercaseLetters {
-                get { return Config.Read("PasswordGenerator/Classic/IncludeUppercaseLetters", true); }
-                set { Config.Write("PasswordGenerator/Classic/IncludeUppercaseLetters", value); }
-            }
-
-            public static bool IncludeDigits {
-                get { return Config.Read("PasswordGenerator/Classic/IncludeDigits", true); }
-                set { Config.Write("PasswordGenerator/Classic/IncludeDigits", value); }
-            }
-
-            public static bool IncludeSpecialCharacters {
-                get { return Config.Read("PasswordGenerator/Classic/IncludeSpecialCharacters", true); }
-                set { Config.Write("PasswordGenerator/Classic/IncludeSpecialCharacters", value); }
-            }
-
-            public static bool ExcludeSimilarCharacters {
-                get { return Config.Read("PasswordGenerator/Classic/ExcludeSimilarCharacters", false); }
-                set { Config.Write("PasswordGenerator/Classic/ExcludeSimilarCharacters", value); }
-            }
-
-            public static bool ExcludeMovableCharacters {
-                get { return Config.Read("PasswordGenerator/Classic/ExcludeMovableCharacters", false); }
-                set { Config.Write("PasswordGenerator/Classic/ExcludeMovableCharacters", value); }
-            }
-
-            public static bool ExcludeUnpronounceable {
-                get { return Config.Read("PasswordGenerator/Classic/ExcludeUnpronounceable", false); }
-                set { Config.Write("PasswordGenerator/Classic/ExcludeUnpronounceable", value); }
-            }
-
-            public static bool ExcludeRepeatedCharacters {
-                get { return Config.Read("PasswordGenerator/Classic/ExcludeRepeatedCharacters", false); }
-                set { Config.Write("PasswordGenerator/Classic/ExcludeRepeatedCharacters", value); }
-            }
-
-            public static int PasswordLength {
-                get { return LimitBetween(Config.Read("PasswordGenerator/Classic/PasswordLength", 14), minValue: 6, maxValue: 99, allowZero: false); }
-                set { Config.Write("PasswordGenerator/Classic/PasswordLength", LimitBetween(value, minValue: 6, maxValue: 99, allowZero: false)); }
+    public static GeneratorKind Kind {  // maybe change to proper enum later
+        get {
+            var configValue = Config.Read("PasswordGenerator/Kind", "Classic");
+            if (Enum.TryParse<GeneratorKind>(configValue, ignoreCase: true, out var kind)) {
+                return kind;
+            } else {
+                return GeneratorKind.Classic;
             }
         }
+        set { Config.Write("PasswordGenerator/Kind", value.ToString()); }
+    }
 
-        internal static class Word {
 
-            public static bool IncludeNumber {
-                get { return Config.Read("PasswordGenerator/Word/IncludeNumber", true); }
-                set { Config.Write("PasswordGenerator/Word/IncludeNumber", value); }
-            }
+    internal static class Classic {
 
-            public static bool IncludeSpecialCharacters {
-                get { return Config.Read("PasswordGenerator/Word/IncludeSpecialCharacters", true); }
-                set { Config.Write("PasswordGenerator/Word/IncludeSpecialCharacters", value); }
-            }
-
-            public static bool IncludeSwappedCase {
-                get { return Config.Read("PasswordGenerator/Word/IncludeSwappedCase", true); }
-                set { Config.Write("PasswordGenerator/Word/IncludeSwappedCase", value); }
-            }
-
-            public static bool DropOneCharacter {
-                get { return Config.Read("PasswordGenerator/Word/DropOneCharacter", true); }
-                set { Config.Write("PasswordGenerator/Word/DropOneCharacter", value); }
-            }
-
-            public static bool UseTitlecase {
-                get { return Config.Read("PasswordGenerator/Word/UseTitlecase", false); }
-                set { Config.Write("PasswordGenerator/Word/UseTitlecase", value); }
-            }
-
-            public static bool RestrictWordBreakup {
-                get { return Config.Read("PasswordGenerator/Word/RestrictWordBreakup", false); }
-                set { Config.Write("PasswordGenerator/Word/RestrictWordBreakup", value); }
-            }
-
-            public static bool RestrictAdjustmentsToSuffix {
-                get { return Config.Read("PasswordGenerator/Word/RestrictAdjustmentsToSuffix", false); }
-                set { Config.Write("PasswordGenerator/Word/RestrictAdjustmentsToSuffix", value); }
-            }
-
-            public static bool UseSpacesSeparator {
-                get { return Config.Read("PasswordGenerator/Word/UseSpacesSeparator", false); }
-                set { Config.Write("PasswordGenerator/Word/UseSpacesSeparator", value); }
-            }
-
-            public static int WordCount {
-                get { return LimitBetween(Config.Read("PasswordGenerator/Word/WordCount", 5), minValue: 2, maxValue: 16, allowZero: false); }
-                set { Config.Write("PasswordGenerator/Word/WordCount", LimitBetween(value, minValue: 2, maxValue: 16, allowZero: false)); }
-            }
+        public static bool IncludeLowercaseLetters {
+            get { return Config.Read("PasswordGenerator/Classic/IncludeLowercaseLetters", true); }
+            set { Config.Write("PasswordGenerator/Classic/IncludeLowercaseLetters", value); }
         }
 
-        internal static class Triplet {
-
-            public static bool IncludeNumber {
-                get { return Config.Read("PasswordGenerator/Triplet/IncludeNumber", true); }
-                set { Config.Write("PasswordGenerator/Triplet/IncludeNumber", value); }
-            }
-
-            public static bool IncludeSpecialCharacters {
-                get { return Config.Read("PasswordGenerator/Triplet/IncludeSpecialCharacters", true); }
-                set { Config.Write("PasswordGenerator/Triplet/IncludeSpecialCharacters", value); }
-            }
-
-            public static bool IncludeSwappedCase {
-                get { return Config.Read("PasswordGenerator/Triplet/IncludeSwappedCase", true); }
-                set { Config.Write("PasswordGenerator/Triplet/IncludeSwappedCase", value); }
-            }
-
-            public static bool DropOneCharacter {
-                get { return Config.Read("PasswordGenerator/Triplet/DropOneCharacter", true); }
-                set { Config.Write("PasswordGenerator/Triplet/DropOneCharacter", value); }
-            }
-
-            public static bool UseTitlecase {
-                get { return Config.Read("PasswordGenerator/Triplet/UseTitlecase", false); }
-                set { Config.Write("PasswordGenerator/Triplet/UseTitlecase", value); }
-            }
-
-            public static bool RestrictWordBreakup {
-                get { return Config.Read("PasswordGenerator/Triplet/RestrictWordBreakup", false); }
-                set { Config.Write("PasswordGenerator/Triplet/RestrictWordBreakup", value); }
-            }
-
-            public static bool RestrictAdjustmentsToSuffix {
-                get { return Config.Read("PasswordGenerator/Triplet/RestrictAdjustmentsToSuffix", false); }
-                set { Config.Write("PasswordGenerator/Triplet/RestrictAdjustmentsToSuffix", value); }
-            }
-
-            public static bool UseSpacesSeparator {
-                get { return Config.Read("PasswordGenerator/Triplet/UseSpacesSeparator", false); }
-                set { Config.Write("PasswordGenerator/Triplet/UseSpacesSeparator", value); }
-            }
-
-            public static int TripletCount {
-                get { return LimitBetween(Config.Read("PasswordGenerator/Triplet/TripletCount", 6), minValue: 2, maxValue: 32, allowZero: false); }
-                set { Config.Write("PasswordGenerator/Triplet/TripletCount", LimitBetween(value, minValue: 2, maxValue: 32, allowZero: false)); }
-            }
+        public static bool IncludeUppercaseLetters {
+            get { return Config.Read("PasswordGenerator/Classic/IncludeUppercaseLetters", true); }
+            set { Config.Write("PasswordGenerator/Classic/IncludeUppercaseLetters", value); }
         }
+
+        public static bool IncludeDigits {
+            get { return Config.Read("PasswordGenerator/Classic/IncludeDigits", true); }
+            set { Config.Write("PasswordGenerator/Classic/IncludeDigits", value); }
+        }
+
+        public static bool IncludeSpecialCharacters {
+            get { return Config.Read("PasswordGenerator/Classic/IncludeSpecialCharacters", true); }
+            set { Config.Write("PasswordGenerator/Classic/IncludeSpecialCharacters", value); }
+        }
+
+        public static bool ExcludeSimilarCharacters {
+            get { return Config.Read("PasswordGenerator/Classic/ExcludeSimilarCharacters", false); }
+            set { Config.Write("PasswordGenerator/Classic/ExcludeSimilarCharacters", value); }
+        }
+
+        public static bool ExcludeMovableCharacters {
+            get { return Config.Read("PasswordGenerator/Classic/ExcludeMovableCharacters", false); }
+            set { Config.Write("PasswordGenerator/Classic/ExcludeMovableCharacters", value); }
+        }
+
+        public static bool ExcludeUnpronounceable {
+            get { return Config.Read("PasswordGenerator/Classic/ExcludeUnpronounceable", false); }
+            set { Config.Write("PasswordGenerator/Classic/ExcludeUnpronounceable", value); }
+        }
+
+        public static bool ExcludeRepeatedCharacters {
+            get { return Config.Read("PasswordGenerator/Classic/ExcludeRepeatedCharacters", false); }
+            set { Config.Write("PasswordGenerator/Classic/ExcludeRepeatedCharacters", value); }
+        }
+
+        public static int PasswordLength {
+            get { return LimitBetween(Config.Read("PasswordGenerator/Classic/PasswordLength", 14), minValue: 6, maxValue: 99, allowZero: false); }
+            set { Config.Write("PasswordGenerator/Classic/PasswordLength", LimitBetween(value, minValue: 6, maxValue: 99, allowZero: false)); }
+        }
+    }
+
+    internal static class Word {
+
+        public static bool IncludeNumber {
+            get { return Config.Read("PasswordGenerator/Word/IncludeNumber", true); }
+            set { Config.Write("PasswordGenerator/Word/IncludeNumber", value); }
+        }
+
+        public static bool IncludeSpecialCharacters {
+            get { return Config.Read("PasswordGenerator/Word/IncludeSpecialCharacters", true); }
+            set { Config.Write("PasswordGenerator/Word/IncludeSpecialCharacters", value); }
+        }
+
+        public static bool IncludeSwappedCase {
+            get { return Config.Read("PasswordGenerator/Word/IncludeSwappedCase", true); }
+            set { Config.Write("PasswordGenerator/Word/IncludeSwappedCase", value); }
+        }
+
+        public static bool DropOneCharacter {
+            get { return Config.Read("PasswordGenerator/Word/DropOneCharacter", true); }
+            set { Config.Write("PasswordGenerator/Word/DropOneCharacter", value); }
+        }
+
+        public static bool UseTitlecase {
+            get { return Config.Read("PasswordGenerator/Word/UseTitlecase", false); }
+            set { Config.Write("PasswordGenerator/Word/UseTitlecase", value); }
+        }
+
+        public static bool RestrictWordBreakup {
+            get { return Config.Read("PasswordGenerator/Word/RestrictWordBreakup", false); }
+            set { Config.Write("PasswordGenerator/Word/RestrictWordBreakup", value); }
+        }
+
+        public static bool RestrictAdjustmentsToSuffix {
+            get { return Config.Read("PasswordGenerator/Word/RestrictAdjustmentsToSuffix", false); }
+            set { Config.Write("PasswordGenerator/Word/RestrictAdjustmentsToSuffix", value); }
+        }
+
+        public static bool UseSpacesSeparator {
+            get { return Config.Read("PasswordGenerator/Word/UseSpacesSeparator", false); }
+            set { Config.Write("PasswordGenerator/Word/UseSpacesSeparator", value); }
+        }
+
+        public static int WordCount {
+            get { return LimitBetween(Config.Read("PasswordGenerator/Word/WordCount", 5), minValue: 2, maxValue: 16, allowZero: false); }
+            set { Config.Write("PasswordGenerator/Word/WordCount", LimitBetween(value, minValue: 2, maxValue: 16, allowZero: false)); }
+        }
+    }
+
+    internal static class Triplet {
+
+        public static bool IncludeNumber {
+            get { return Config.Read("PasswordGenerator/Triplet/IncludeNumber", true); }
+            set { Config.Write("PasswordGenerator/Triplet/IncludeNumber", value); }
+        }
+
+        public static bool IncludeSpecialCharacters {
+            get { return Config.Read("PasswordGenerator/Triplet/IncludeSpecialCharacters", true); }
+            set { Config.Write("PasswordGenerator/Triplet/IncludeSpecialCharacters", value); }
+        }
+
+        public static bool IncludeSwappedCase {
+            get { return Config.Read("PasswordGenerator/Triplet/IncludeSwappedCase", true); }
+            set { Config.Write("PasswordGenerator/Triplet/IncludeSwappedCase", value); }
+        }
+
+        public static bool DropOneCharacter {
+            get { return Config.Read("PasswordGenerator/Triplet/DropOneCharacter", true); }
+            set { Config.Write("PasswordGenerator/Triplet/DropOneCharacter", value); }
+        }
+
+        public static bool UseTitlecase {
+            get { return Config.Read("PasswordGenerator/Triplet/UseTitlecase", false); }
+            set { Config.Write("PasswordGenerator/Triplet/UseTitlecase", value); }
+        }
+
+        public static bool RestrictWordBreakup {
+            get { return Config.Read("PasswordGenerator/Triplet/RestrictWordBreakup", false); }
+            set { Config.Write("PasswordGenerator/Triplet/RestrictWordBreakup", value); }
+        }
+
+        public static bool RestrictAdjustmentsToSuffix {
+            get { return Config.Read("PasswordGenerator/Triplet/RestrictAdjustmentsToSuffix", false); }
+            set { Config.Write("PasswordGenerator/Triplet/RestrictAdjustmentsToSuffix", value); }
+        }
+
+        public static bool UseSpacesSeparator {
+            get { return Config.Read("PasswordGenerator/Triplet/UseSpacesSeparator", false); }
+            set { Config.Write("PasswordGenerator/Triplet/UseSpacesSeparator", value); }
+        }
+
+        public static int TripletCount {
+            get { return LimitBetween(Config.Read("PasswordGenerator/Triplet/TripletCount", 6), minValue: 2, maxValue: 32, allowZero: false); }
+            set { Config.Write("PasswordGenerator/Triplet/TripletCount", LimitBetween(value, minValue: 2, maxValue: 32, allowZero: false)); }
+        }
+    }
 
     }
 
@@ -484,20 +492,20 @@ internal class Settings {
     #region Helper
 
     public enum ThemeVariant {
-        System = 0,
-        Light = 1,
-        Dark = 2,
-    }
+    System = 0,
+    Light = 1,
+    Dark = 2,
+}
 
-    private static int LimitBetween(int value, int minValue, int maxValue, bool allowZero = false) {
-        if (allowZero && (value == 0)) { return 0; }
-        if (value < minValue) { return minValue; }
-        if (value > maxValue) { return maxValue; }
-        return value;
-    }
+private static int LimitBetween(int value, int minValue, int maxValue, bool allowZero = false) {
+    if (allowZero && (value == 0)) { return 0; }
+    if (value < minValue) { return minValue; }
+    if (value > maxValue) { return maxValue; }
+    return value;
+}
 
-    [ConditionTarget]
-    private bool IsLinux => OperatingSystem.IsLinux();  // cannot be static
+[ConditionTarget]
+private bool IsLinux => OperatingSystem.IsLinux();  // cannot be static
 
     #endregion Helper
 }

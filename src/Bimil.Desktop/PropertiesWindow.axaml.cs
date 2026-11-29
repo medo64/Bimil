@@ -9,6 +9,7 @@ internal partial class PropertiesWindow : Window {
     public PropertiesWindow(Document document) {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
+        AutoCloseHelper.RegisterWindow(this, okButton: null, btnClose_Click);
 
         Document = document;
 
@@ -25,7 +26,7 @@ internal partial class PropertiesWindow : Window {
             txtSaveTime.Text = document.LastSaveTime.Value.ToShortDateString() + " " + document.LastSaveTime.Value.ToLongTimeString();
         }
 
-     chbShowKey.IsCheckedChanged += chbShowKey_IsCheckedChanged; 
+        chbShowKey.IsCheckedChanged += chbShowKey_IsCheckedChanged;
 
         AvaloniaHelpers.FocusControl(btnClose);
     }
@@ -54,7 +55,8 @@ internal partial class PropertiesWindow : Window {
         Close();
     }
 
-    public void btnClose_Click(object sender, RoutedEventArgs e) {
+    public void btnClose_Click(object? sender, RoutedEventArgs e) {
         Close();
     }
+
 }

@@ -12,6 +12,7 @@ internal partial class PasswordGeneratorWindow : Window {
     public PasswordGeneratorWindow() {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
+       AutoCloseHelper.RegisterWindow(this, okButton: null, cancelButton: null);
 
         AvaloniaHelpers.ControlSetup.SetupCheckBox(chbClassicIncludeLowercaseLetters, "Settings.PasswordGenerator.Classic.IncludeLowercaseLetters", GenerateNewClassicPassword);
         AvaloniaHelpers.ControlSetup.SetupCheckBox(chbClassicIncludeUppercaseLetters, "Settings.PasswordGenerator.Classic.IncludeUppercaseLetters", GenerateNewClassicPassword);

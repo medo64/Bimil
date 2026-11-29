@@ -9,13 +9,14 @@ internal partial class OptionsGridWindow : Window {
     public OptionsGridWindow() {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
+        AutoCloseHelper.RegisterWindow(this, okButton: null, cancelButton: btnClose_Click);
 
         AvaloniaHelpers.FocusControl(btnClose);
         prgSettings.DataContext = Settings.Current;
     }
 
 
-    public void btnClose_Click(object sender, RoutedEventArgs e) {
+    public void btnClose_Click(object? sender, RoutedEventArgs e) {
         Close();
     }
 

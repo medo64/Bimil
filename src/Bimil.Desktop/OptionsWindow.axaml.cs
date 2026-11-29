@@ -11,6 +11,7 @@ internal partial class OptionsWindow : Window {
     public OptionsWindow() {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
+        AutoCloseHelper.RegisterWindow(this, okButton: null, btnClose_Click);
 
         LoadState();
         chbLoadLast.IsCheckedChanged += (sender, e) => { if (chbLoadLast.IsChecked == true) { chbShowStart.IsChecked = false; } };
@@ -72,7 +73,7 @@ internal partial class OptionsWindow : Window {
         txtNtpServer.Text = Settings.Current.NtpServer;
     }
 
-    public void btnDefaults_Click(object sender, RoutedEventArgs e) {
+    public void btnDefaults_Click(object? sender, RoutedEventArgs e) {
         // Behavior
         chbCloseOnEscape.IsChecked = Settings.FindDefault<bool>(nameof(Settings.Current.CloseOnEscape));
         chbLoadLast.IsChecked = Settings.FindDefault<bool>(nameof(Settings.Current.LoadLast));
@@ -88,7 +89,7 @@ internal partial class OptionsWindow : Window {
         txtNtpServer.Text = Settings.FindDefault<string>(nameof(Settings.Current.NtpServer));
     }
 
-    public void btnSave_Click(object sender, RoutedEventArgs e) {
+    public void btnSave_Click(object? sender, RoutedEventArgs e) {
         // Behavior
         Settings.Current.CloseOnEscape = chbCloseOnEscape.IsChecked!.Value;
         Settings.Current.LoadLast = chbLoadLast.IsChecked!.Value;
@@ -106,7 +107,7 @@ internal partial class OptionsWindow : Window {
         Close();
     }
 
-    public void btnClose_Click(object sender, RoutedEventArgs e) {
+    public void btnClose_Click(object? sender, RoutedEventArgs e) {
         Close();
     }
 

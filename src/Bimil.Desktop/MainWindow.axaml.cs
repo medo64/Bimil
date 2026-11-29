@@ -22,6 +22,7 @@ internal partial class MainWindow : Window {
 
     public MainWindow() {
         InitializeComponent();
+        AutoCloseHelper.RegisterApplication(this, mnuFileSave_Click);
 
         ThemeImageResources.Updated += (s, e) => {
             ThemeImageResources.SetImage(mnuFileNew, "FileNew");

@@ -13,6 +13,7 @@ internal partial class FieldEditorWindow : Window {
     public FieldEditorWindow(Field[] fields) {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
+        AutoCloseHelper.RegisterWindow(this, btnOk_Click, btnCancel_Click);
 
         Fields = [.. fields];
 
