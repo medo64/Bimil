@@ -30,6 +30,13 @@ internal partial class StartWindow : Window {
         };
 
         AddHandler(InputElement.KeyDownEvent, Window_KeyDown, RoutingStrategies.Tunnel);
+        btnOpen.Click += btnOpen_Click;
+        btnOpenReadonly.Click += btnOpenReadonly_Click;
+        btnClose.Click += btnClose_Click;
+        mnuOpen.Click += btnOpen_Click;
+        mnuOpenReadOnly.Click += btnOpenReadonly_Click;
+        mnuRemove.Click += mnuRemove_Click;
+
 
         lsbFiles.DoubleTapped += (sender, e) => {
             var point = e.GetPosition(lsbFiles);
@@ -112,7 +119,7 @@ internal partial class StartWindow : Window {
     public bool SelectedReadonly { get; private set; }
 
 
-    public void btnOpen_Click(object sender, RoutedEventArgs e) {
+    public void btnOpen_Click(object? sender, RoutedEventArgs e) {
         if (lsbFiles.SelectedItem is StackPanel stack) {
             SelectedFile = (FileInfo)stack.Tag!;
             Close();
@@ -121,7 +128,7 @@ internal partial class StartWindow : Window {
 
     #region Events
 
-    public void btnOpenReadonly_Click(object sender, RoutedEventArgs e) {
+    public void btnOpenReadonly_Click(object? sender, RoutedEventArgs e) {
         if (lsbFiles.SelectedItem is StackPanel stack) {
             SelectedFile = (FileInfo)stack.Tag!;
             SelectedReadonly = true;
@@ -142,7 +149,7 @@ internal partial class StartWindow : Window {
         }
     }
 
-    public void btnClose_Click(object sender, RoutedEventArgs e) {
+    public void btnClose_Click(object? sender, RoutedEventArgs e) {
         Close();
     }
 

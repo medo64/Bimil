@@ -28,6 +28,9 @@ internal partial class PropertiesWindow : Window {
 
         chbShowKey.IsCheckedChanged += chbShowKey_IsCheckedChanged;
 
+        btnSave.Click += btnSave_Click;
+        btnClose.Click += btnClose_Click;
+
         AvaloniaHelpers.FocusControl(btnClose);
     }
 

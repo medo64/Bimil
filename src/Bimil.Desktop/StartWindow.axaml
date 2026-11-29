@@ -11,11 +11,11 @@
 
         <DockPanel Margin="0 11 0 0" DockPanel.Dock="Bottom">
             <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Orientation="Horizontal" Spacing="7">
-                <Button Content="_Open" Name="btnOpen" Click="btnOpen_Click" IsEnabled="false" HorizontalContentAlignment="Center" />
-                <Button Content="Open _Read-only" Name="btnOpenReadonly" Click="btnOpenReadonly_Click" IsEnabled="false" HorizontalContentAlignment="Center" />
+                <Button Content="_Open" Name="btnOpen"  IsEnabled="false" />
+                <Button Content="Open _Read-only" Name="btnOpenReadonly" IsEnabled="false" />
             </StackPanel>
             <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Orientation="Horizontal" Spacing="7">
-                <Button Content="_Close" Name="btnClose" Click="btnClose_Click" HorizontalContentAlignment="Center" />
+                <Button Content="_Close" Name="btnClose" />
             </StackPanel>
         </DockPanel>
 
@@ -29,10 +29,10 @@
             </ListBox.Template>
             <ListBox.ContextMenu>
                 <ContextMenu>
-                    <MenuItem Header="_Open" Name="mnuOpen" InputGesture="Enter" Click="btnOpen_Click" />
-                    <MenuItem Header="O_pen Read-only" Name="mnuOpenReadOnly" Click="btnOpenReadonly_Click" />
+                    <MenuItem Header="_Open" Name="mnuOpen" InputGesture="Enter" />
+                    <MenuItem Header="O_pen Read-only" Name="mnuOpenReadOnly" />
                     <MenuItem Header="-" />
-                    <MenuItem Header="_Remove" Name="mnuRemove" InputGesture="Delete" Click="mnuRemove_Click" />
+                    <MenuItem Header="_Remove" Name="mnuRemove" InputGesture="Delete" />
                 </ContextMenu>
             </ListBox.ContextMenu>
         </ListBox>

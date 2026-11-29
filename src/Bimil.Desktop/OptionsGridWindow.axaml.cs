@@ -11,6 +11,8 @@ internal partial class OptionsGridWindow : Window {
         AvaloniaHelpers.SetupDialog(this);
         AutoCloseHelper.RegisterWindow(this, okButton: null, cancelButton: btnClose_Click);
 
+        btnClose.Click += btnClose_Click;
+
         AvaloniaHelpers.FocusControl(btnClose);
         prgSettings.DataContext = Settings.Current;
     }

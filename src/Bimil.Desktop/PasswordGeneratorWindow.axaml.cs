@@ -58,6 +58,9 @@ internal partial class PasswordGeneratorWindow : Window {
         };
         GenerateNewPassword(Settings.PasswordGenerator.Kind);  // for first run
 
+        btnRegenerate.Click += btnRegenerate_Click;
+        btnCopy.Click += btnCopy_Click;
+
         AvaloniaHelpers.FocusControl(btnCopy);
     }
 
@@ -164,11 +167,11 @@ internal partial class PasswordGeneratorWindow : Window {
 
     #region Buttons
 
-    public void btnRegenerate_Click(object sender, RoutedEventArgs e) {
+    public void btnRegenerate_Click(object? sender, RoutedEventArgs e) {
         GenerateNewPassword(Settings.PasswordGenerator.Kind);
     }
 
-    public async void btnCopy_Click(object sender, RoutedEventArgs e) {
+    public async void btnCopy_Click(object? sender, RoutedEventArgs e) {
         ClipboardHelper.SetSensitiveText(txtPassword.Text, Clipboard);
     }
 

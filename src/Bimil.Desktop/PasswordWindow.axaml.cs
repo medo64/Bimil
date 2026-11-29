@@ -26,6 +26,7 @@ internal partial class PasswordWindow : Window {
         AutoCloseHelper.RegisterWindow(this, okButton: null, btnCancel_Click );
 
         Title = title;
+        btnCancel.Click += btnCancel_Click;
 
         switch (type) {
             case PasswordWindowType.New:
@@ -82,7 +83,6 @@ internal partial class PasswordWindow : Window {
                 };
                 AvaloniaHelpers.FocusControl(txtPasswordExisting);  // FocusFirstControl(this);
                 break;
-
         }
     }
 
