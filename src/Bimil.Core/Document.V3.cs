@@ -21,8 +21,8 @@ public sealed partial class Document {
             if (!AreBytesTheSame(GetSha256Hash(stretchedKey), bytes, 40)) {
                 try {
                     forcedKey = new byte[32];
-                    if (Rude32.TryFromString(passphrase, forcedKey)) {
-                        if (forcedKey.Length != 32) { forcedKey = null; }  // key must be 32 bytes
+                    if (Rude32.TryFromString(passphrase, forcedKey, out var bytesWritten)) {
+                        if (bytesWritten != 32) { forcedKey = null; }  // key must be 32 bytes
                     } else {
                         forcedKey = null;
                     }
@@ -50,6 +50,9 @@ public sealed partial class Document {
             var headerFields = new List<Header>();
             while (dataOffset < data.Length) {
                 var fieldLength = BinaryPrimitives.ReadInt32LittleEndian(dataSpan[dataOffset..(dataOffset + 4)]);
+                if ((fieldLength < 0) || (fieldLength >= (data.Length - dataOffset))) {
+                    throw forcedKey is null ? new FormatException($"Cannot parse field length (header[{headerFields.Count}]).") : throw new CryptographicException("Passphrase mismatch.");
+                }
                 var fieldLengthFull = ((fieldLength + 5 - 1) / 16 + 1) * 16;
                 var fieldType = (HeaderType)data[dataOffset + 4];
                 var fieldData = new byte[fieldLength];
@@ -80,6 +83,9 @@ public sealed partial class Document {
             var recordFields = new List<Field>();
             while (dataOffset < data.Length) {
                 var fieldLength = BinaryPrimitives.ReadInt32LittleEndian(dataSpan[dataOffset..(dataOffset + 4)]);
+                if ((fieldLength < 0) || (fieldLength >= (data.Length - dataOffset))) {
+                    throw forcedKey is null ? new FormatException($"Cannot parse field length (record[{recordFields.Count}]).") : throw new CryptographicException("Passphrase mismatch.");
+                }
                 var fieldLengthFull = ((fieldLength + 5 - 1) / 16 + 1) * 16;
                 var fieldType = (FieldType)data[dataOffset + 4];
                 var fieldData = new byte[fieldLength];
