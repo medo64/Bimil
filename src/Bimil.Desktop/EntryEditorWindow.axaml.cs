@@ -3,6 +3,7 @@ namespace Bimil;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Text;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -145,8 +146,8 @@ internal partial class EntryEditorWindow : Window {
         };
     }
 
-    private TextBox AddPlainText(TextField field, bool isReadOnly) {
-        var control = AddPlainText(field.Caption, field.Text, field.IsSensitive, isReadOnly);
+    private TextBox AddPlainText(TextField field, bool isReadOnly, bool ignoreWhitespace = false) {
+        var control = AddPlainText(field.Caption, field.Text, field.IsSensitive, isReadOnly, ignoreWhitespace);
         control.TextChanged += (_, _) => {
             field.Text = control.Text ?? "";
         };
@@ -154,14 +155,15 @@ internal partial class EntryEditorWindow : Window {
     }
 
     private TextBox AddPlainText(CustomTextField field, bool isReadOnly) {
-        var control = AddPlainText(field.Caption, field.Text, field.IsSensitive, isReadOnly);
+        var control = AddPlainText(field.Caption, field.Text, field.IsSensitive, isReadOnly, ignoreWhitespace: false);
         control.TextChanged += (_, _) => {
             field.Text = control.Text ?? "";
         };
         return control;
     }
 
-    private TextBox AddPlainText(string caption, string text, bool isSensitive, bool isReadOnly) {
+    private TextBox AddPlainText(string caption, string text, bool isSensitive, bool isReadOnly, bool ignoreWhitespace) {
+        var buttonView = GetButton("EditView");  // will not use it if isSensitive=false
         var buttonCopy = GetButton("EditCopy");
         var control = isSensitive
                     ? AddRow<TextBox>(caption, buttonView, buttonCopy)
@@ -172,12 +174,28 @@ internal partial class EntryEditorWindow : Window {
         PotentiallyEditableControles.Add(control);
 
         control.TextChanged += (sender, args) => {
-            var hasData = !string.IsNullOrEmpty(control.Text);
+            string text = control.Text;
+            if (ignoreWhitespace) {
+                var sb = new StringBuilder();
+                foreach (var ch in text) {
+                    if (!char.IsWhiteSpace(ch)) { sb.Append(ch); }
+                }
+                text = sb.ToString();
+            }
+            var hasData = !string.IsNullOrEmpty(text);
             buttonCopy.IsEnabled = hasData;
         };
 
         buttonCopy.Click += (sender, args) => {
-            ClipboardHelper.SetText(control.Text, Clipboard);
+            string text = control.Text;
+            if (ignoreWhitespace) {
+                var sb = new StringBuilder();
+                foreach (var ch in text) {
+                    if (!char.IsWhiteSpace(ch)) { sb.Append(ch); }
+                }
+                text = sb.ToString();
+            }
+            ClipboardHelper.SetText(text, Clipboard);
         };
 
         if (isSensitive) {
@@ -451,6 +469,17 @@ internal partial class EntryEditorWindow : Window {
                         if (field is BinaryField binaryField) {
                             var (textBox, textBoxCode) = AddTwoFactorText(binaryField, IsReadOnly);
                             AvaloniaHelpers.RegisterForTwoFactorView(textBox, textBoxCode, binaryField);
+                        }
+                    }
+                    break;
+
+                case FieldType.CreditCardNumber:
+                case FieldType.CreditCardExpiration:
+                case FieldType.CreditCardVerificationValue:
+                case FieldType.CreditCardPin: {
+                        if (field is TextField textField) {
+                            var control = AddPlainText(textField, IsReadOnly, ignoreWhitespace: true);
+                            AvaloniaHelpers.RegisterForAlternateFont(control);
                         }
                     }
                     break;
