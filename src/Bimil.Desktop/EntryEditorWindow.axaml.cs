@@ -146,7 +146,7 @@ internal partial class EntryEditorWindow : Window {
     }
 
     private TextBox AddPlainText(TextField field, bool isReadOnly) {
-        var control = AddPlainText(field.Caption, field.Text, isReadOnly);
+        var control = AddPlainText(field.Caption, field.Text, field.IsSensitive, isReadOnly);
         control.TextChanged += (_, _) => {
             field.Text = control.Text ?? "";
         };
@@ -154,17 +154,20 @@ internal partial class EntryEditorWindow : Window {
     }
 
     private TextBox AddPlainText(CustomTextField field, bool isReadOnly) {
-        var control = AddPlainText(field.Caption, field.Text, isReadOnly);
+        var control = AddPlainText(field.Caption, field.Text, field.IsSensitive, isReadOnly);
         control.TextChanged += (_, _) => {
             field.Text = control.Text ?? "";
         };
         return control;
     }
 
-    private TextBox AddPlainText(string caption, string text, bool isReadOnly) {
+    private TextBox AddPlainText(string caption, string text, bool isSensitive, bool isReadOnly) {
         var buttonCopy = GetButton("EditCopy");
-        var control = AddRow<TextBox>(caption, buttonCopy);
+        var control = isSensitive
+                    ? AddRow<TextBox>(caption, buttonView, buttonCopy)
+                    : AddRow<TextBox>(caption, buttonCopy);
         control.IsReadOnly = isReadOnly;
+        if (isSensitive) { control.PasswordChar = '•'; }
         control.Text = text;
         PotentiallyEditableControles.Add(control);
 
@@ -176,6 +179,12 @@ internal partial class EntryEditorWindow : Window {
         buttonCopy.Click += (sender, args) => {
             ClipboardHelper.SetText(control.Text, Clipboard);
         };
+
+        if (isSensitive) {
+            buttonView.Click += (sender, args) => {
+                control.RevealPassword = !control.RevealPassword;
+            };
+        }
 
         return control;
     }
@@ -415,6 +424,14 @@ internal partial class EntryEditorWindow : Window {
             if (!Filtering.IsFieldAppendable(field)) { continue; }
 
             switch (field.Type) {
+                case FieldType.Password: {
+                        if (field is TextField textField) {
+                            var control = AddPasswordText(textField, IsReadOnly);
+                            AvaloniaHelpers.RegisterForAlternateFont(control);
+                        }
+                    }
+                    break;
+
                 case FieldType.Url: {
                         if (field is TextField textField) {
                             AddUrlText(textField, defaultProtocol: "http", IsReadOnly);
@@ -455,9 +472,7 @@ internal partial class EntryEditorWindow : Window {
 
                 default: {
                         if (field is TextField textField) {
-                            var control = textField.IsSensitive
-                                            ? AddPasswordText(textField, IsReadOnly)
-                                            : AddPlainText(textField, IsReadOnly);
+                            var control = AddPlainText(textField, IsReadOnly);
                             AvaloniaHelpers.RegisterForAlternateFont(control);
                         }
                     }
