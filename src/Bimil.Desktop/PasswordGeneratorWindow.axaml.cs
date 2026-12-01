@@ -9,10 +9,10 @@ using Avalonia.Interactivity;
 using Medo;
 
 internal partial class PasswordGeneratorWindow : Window {
-    public PasswordGeneratorWindow() {
+    public PasswordGeneratorWindow(bool includeSaveAndCancel = false) {
         InitializeComponent();
         AvaloniaHelpers.SetupDialog(this);
-       AutoCloseHelper.RegisterWindow(this, okButton: null, cancelButton: null);
+        AutoCloseHelper.RegisterWindow(this, okButton: null, cancelButton: null);
 
         AvaloniaHelpers.ControlSetup.SetupCheckBox(chbClassicIncludeLowercaseLetters, "Settings.PasswordGenerator.Classic.IncludeLowercaseLetters", GenerateNewClassicPassword);
         AvaloniaHelpers.ControlSetup.SetupCheckBox(chbClassicIncludeUppercaseLetters, "Settings.PasswordGenerator.Classic.IncludeUppercaseLetters", GenerateNewClassicPassword);
@@ -60,8 +60,16 @@ internal partial class PasswordGeneratorWindow : Window {
 
         btnRegenerate.Click += btnRegenerate_Click;
         btnCopy.Click += btnCopy_Click;
+        btnCancel.Click += btnCancel_Click;
 
-        AvaloniaHelpers.FocusControl(btnCopy);
+        if (includeSaveAndCancel) {
+            btnCopy.Content = "_Copy & Save";
+            btnSave.IsVisible = true;
+            btnSave.Click += btnSave_Click;
+            AvaloniaHelpers.FocusControl(btnSave);
+        } else {
+            AvaloniaHelpers.FocusControl(btnCopy);
+        }
     }
 
     #region Password
@@ -159,11 +167,14 @@ internal partial class PasswordGeneratorWindow : Window {
                 },
             },
         };
-        lblGeneratorStats.Content = durationText;
-        ToolTip.SetTip(lblGeneratorStats, generator.GetEstimatedCombinationCount().ToString("0.00E0", CultureInfo.CurrentUICulture) + "\n" + generator.GetEstimatedEntropyInBits().ToString(CultureInfo.CurrentUICulture) + " bits of entropy");
+        lblGeneratorLevel.Content = durationText;
+        ToolTip.SetTip(imgGeneratorLevel, generator.GetEstimatedCombinationCount().ToString("0.00E0", CultureInfo.CurrentUICulture) + " combinations\n" + generator.GetEstimatedEntropyInBits().ToString(CultureInfo.CurrentUICulture) + " bits of entropy");
     }
 
     #endregion Password
+
+
+    public string? NewPassword;
 
     #region Buttons
 
@@ -173,6 +184,17 @@ internal partial class PasswordGeneratorWindow : Window {
 
     public async void btnCopy_Click(object? sender, RoutedEventArgs e) {
         ClipboardHelper.SetSensitiveText(txtPassword.Text, Clipboard);
+        NewPassword = txtPassword.Text;
+        Close(true);
+    }
+
+    public async void btnSave_Click(object? sender, RoutedEventArgs e) {
+        NewPassword = txtPassword.Text;
+        Close(true);
+    }
+
+    public async void btnCancel_Click(object? sender, RoutedEventArgs e) {
+        Close(false);
     }
 
     #endregion Buttons

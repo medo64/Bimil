@@ -225,8 +225,9 @@ internal partial class EntryEditorWindow : Window {
 
     private TextBox AddPasswordText(string caption, string text, bool isReadOnly) {
         var buttonView = GetButton("EditView");
+        var buttonGenerate = GetButton("PasswordGenerate");
         var buttonCopy = GetButton("EditCopy");
-        var control = AddRow<TextBox>(caption, buttonView, buttonCopy);
+        var control = AddRow<TextBox>(caption, buttonGenerate, buttonView, buttonCopy);
         control.IsReadOnly = isReadOnly;
         control.PasswordChar = '•';
         control.Text = text;
@@ -236,6 +237,21 @@ internal partial class EntryEditorWindow : Window {
             var hasData = !string.IsNullOrEmpty(control.Text);
             buttonView.IsEnabled = hasData;
             buttonCopy.IsEnabled = hasData;
+        };
+
+        buttonGenerate.Click += async (sender, args) => {
+            if (!string.IsNullOrEmpty(control.Text)) {
+                if (MessageBox.ShowQuestionDialog(this,
+                                                "Generate New Password",
+                                                "Are you sure you want to overwrite the current password?",
+                                                "Yes", "No") != 0) { return; }
+            }
+            var frm = new PasswordGeneratorWindow(includeSaveAndCancel: true);
+            if (await frm.ShowDialog<bool>(this)) {
+                if (frm.NewPassword is not null) {
+                    control.Text = frm.NewPassword;
+                }
+            }
         };
 
         buttonView.Click += (sender, args) => {
