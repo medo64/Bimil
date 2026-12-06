@@ -69,8 +69,8 @@
                 <Button Name="mnuFileOpenHead" ToolTip.Tip="Open file (Ctrl+O)">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="{Binding FileOpen}" />
-                        <Menu>
-                            <MenuItem Header="▼" Classes="DropDown" Name="mnuFileOpenDropDown" SubmenuOpened="mnuFileOpen_SubmenuOpened">
+                        <Menu Name="mnuFileOpenRoot">
+                            <MenuItem Header="▼" Classes="DropDown">
                                 <MenuItem Name="mnuFileOpen" Header="Open…" />
                                 <MenuItem Header="-" IsVisible="false" />
                             </MenuItem>
@@ -80,19 +80,19 @@
                 <Button Name="mnuFileSaveHead" IsEnabled="false" ToolTip.Tip="Save file (Ctrl+S)">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="{Binding FileSave}" />
-                        <Menu>
-                            <MenuItem Header="▼" Classes="DropDown" Name="mnuFileSaveDropDown">
+                        <Menu  Name="mnuFileSaveRoot">
+                            <MenuItem Header="▼" Classes="DropDown">
                                 <MenuItem Header="Save" Name="mnuFileSave" />
                                 <MenuItem Header="Save As…" Name="mnuFileSaveAs" />
                             </MenuItem>
                         </Menu>
                     </StackPanel>
                 </Button>
-                <Button Name="mnuFilePropertiesHead" IsEnabled="false" ToolTip.Tip="File properties (Alt+Enter)">
+                <Button Name="mnuFilePropertiesHead" ToolTip.Tip="File properties (Alt+Enter)">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="{Binding FileEdit}" />
-                        <Menu>
-                            <MenuItem Header="▼" Classes="DropDown" SubmenuOpened="mnuFileProperties_SubmenuOpened">
+                        <Menu Name="mnuFilePropertiesRoot">
+                            <MenuItem Header="▼" Classes="DropDown">
                                 <MenuItem Header="Properties…" Name="mnuFileProperties" ToolTip.Tip="Edit file properties" />
                                 <MenuItem Header="-" />
                                 <MenuItem Header="Change Password…" Name="mnuFilePropertiesPassword" ToolTip.Tip="Change file's password" />
@@ -143,8 +143,8 @@
                 <Button Name="mnuApp">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="{Binding App}" />
-                        <Menu Opened="OnMenuAppOpened">
-                            <MenuItem Header="▼" Classes="DropDown" Name="mnuAppDropDown">
+                        <Menu Name="mnuAppRoot">
+                            <MenuItem Header="▼" Classes="DropDown">
                                 <MenuItem Header="Switch to Dark Mode" Name="mnuAppDarkMode" IsVisible="false" />
                                 <MenuItem Header="Switch to Light Mode" Name="mnuAppLightMode" IsVisible="false" />
                                 <MenuItem Header="Options…" Name="mnuAppOptions" />

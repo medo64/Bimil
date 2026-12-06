@@ -67,11 +67,13 @@ internal partial class MainWindow : Window {
         mnuFileNew.Click += mnuFileNew_Click;
         mnuFileOpenHead.Click += mnuFileOpen_Click;
         mnuFileOpen.Click += mnuFileOpen_Click;
+        mnuFileOpenRoot.Opened += mnuFileOpen_SubmenuOpened;
         mnuFileSaveHead.Click += mnuFileSave_Click;
         mnuFileSave.Click += mnuFileSave_Click;
         mnuFileSaveAs.Click += mnuFileSaveAs_Click;
         mnuFilePropertiesHead.Click += mnuFileProperties_Click;
         mnuFileProperties.Click += mnuFileProperties_Click;
+        mnuFilePropertiesRoot.Opened += mnuFileProperties_SubmenuOpened;
         mnuFilePropertiesPassword.Click += mnuFilePropertiesPassword_Click;
         mnuFilePropertiesReadonly.Click += mnuFilePropertiesReadonly_Click;
         mnuItemAdd.Click += mnuItemAdd_Click;
@@ -81,8 +83,9 @@ internal partial class MainWindow : Window {
         mnuFind.Click += mnuFind_Click;
         mnuPasswordGenerator.Click += mnuPasswordGenerator_Click;
         mnuApp.Click += mnuAppOptions_Click;
-        mnuAppDarkMode.Click += OnMenuAppDarkModeClick;
-        mnuAppLightMode.Click += OnMenuAppLightModeClick;
+        mnuAppRoot.Opened += mnuApp_Opened;
+        mnuAppDarkMode.Click += mnuAppDarkMode_Click;
+        mnuAppLightMode.Click += mnuAppLightMode_Click;
         mnuAppOptions.Click += mnuAppOptions_Click;
         mnuAppFeedback.Click += mnuAppFeedback_Click;
         mnuAppUpgrade.Click += mnuAppUpgrade_Click;
@@ -172,7 +175,7 @@ internal partial class MainWindow : Window {
                 break;
 
             case (KeyModifiers.Alt, Key.O):
-                mnuFileOpenDropDown.IsSubMenuOpen = true;
+                ((MenuItem)mnuFileOpenRoot.Items[0]!).IsSubMenuOpen = true;
                 break;
 
             case (KeyModifiers.Control, Key.S):
@@ -184,7 +187,7 @@ internal partial class MainWindow : Window {
                 break;
 
             case (KeyModifiers.Alt, Key.S):
-                mnuFileSaveDropDown.IsSubMenuOpen = true;
+                ((MenuItem)mnuFileSaveRoot.Items[0]!).IsSubMenuOpen = true;
                 break;
 
             case (KeyModifiers.Control, Key.V):
@@ -239,7 +242,7 @@ internal partial class MainWindow : Window {
                 break;
 
             case (KeyModifiers.None, Key.F1):
-                mnuAppDropDown.IsSubMenuOpen = true;
+                ((MenuItem)mnuAppRoot.Items[0]!).IsSubMenuOpen = true;
                 break;
 
             case (KeyModifiers.None, Key.F5):
@@ -502,7 +505,7 @@ internal partial class MainWindow : Window {
     }
 
 
-    public void OnMenuAppOpened(object? sender, RoutedEventArgs e) {
+    public void mnuApp_Opened(object? sender, RoutedEventArgs e) {
         var app = AppAvalonia.Current!;
         var menuItemDark = this.FindControl<MenuItem>("mnuAppDarkMode") ?? throw new InvalidOperationException("Cannot find menu item.");
         var menuItemLight = this.FindControl<MenuItem>("mnuAppLightMode") ?? throw new InvalidOperationException("Cannot find menu item.");
@@ -516,12 +519,12 @@ internal partial class MainWindow : Window {
         }
     }
 
-    public void OnMenuAppDarkModeClick(object? sender, RoutedEventArgs e) {
+    public void mnuAppDarkMode_Click(object? sender, RoutedEventArgs e) {
         AppAvalonia.Current!.RequestedThemeVariant = ThemeVariant.Dark;
         Settings.Current.Theme = Settings.ThemeVariant.Dark;
     }
 
-    public void OnMenuAppLightModeClick(object? sender, RoutedEventArgs e) {
+    public void mnuAppLightMode_Click(object? sender, RoutedEventArgs e) {
         AppAvalonia.Current!.RequestedThemeVariant = ThemeVariant.Light;
         Settings.Current.Theme = Settings.ThemeVariant.Light;
     }
