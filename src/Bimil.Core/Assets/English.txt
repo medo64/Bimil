@@ -39,7 +39,6 @@ abuse
 abused
 abuser
 abvolt
-acacia
 acarid
 acarus
 acerb
@@ -92,9 +91,7 @@ adnexa
 adnoun
 adobe
 adobo
-adonis
 adopt
-adore
 adored
 adrift
 adroit
@@ -108,7 +105,6 @@ advice
 advise
 aecial
 aecium
-aerial
 aerie
 aerobe
 afar
@@ -171,7 +167,6 @@ albite
 albuca
 album
 alcove
-alder
 aldol
 aldose
 aleph
@@ -188,7 +183,6 @@ alien
 align
 alike
 alive
-aliyah
 alkali
 alkene
 almond
@@ -213,20 +207,16 @@ amain
 amaze
 amazed
 amazon
-amber
 ambush
 ameba
-amelia
 amend
 amerce
 amide
 amigo
 amine
 amino
-amity
 amnion
 amok
-amora
 amort
 amount
 ampere
@@ -237,7 +227,6 @@ amused
 anemia
 anemic
 anergy
-angel
 anger
 angina
 anil
@@ -312,7 +301,6 @@ argon
 argosy
 argue
 argus
-aria
 arid
 aril
 ariled
@@ -352,7 +340,6 @@ aside
 askew
 aslant
 aspect
-aspen
 asper
 aspic
 aster
@@ -361,7 +348,6 @@ astute
 ataxia
 ataxic
 atilt
-atlas
 atole
 atom
 atomic
@@ -379,14 +365,11 @@ auger
 augite
 augur
 augury
-august
 auklet
 auld
 aunt
-aura
 aural
 aurify
-aurora
 aurous
 auteur
 author
@@ -425,12 +408,9 @@ axil
 axile
 axiom
 axis
-axle
 axon
 axonal
-ayah
 ayin
-azalea
 azide
 azido
 azoic
@@ -438,12 +418,10 @@ azonal
 azonic
 azote
 azotic
-azure
 baba
 babel
 babka
 babu
-baby
 back
 backed
 backup
@@ -456,7 +434,6 @@ bagman
 baguet
 baht
 bail
-bailey
 bailor
 bairn
 bait
@@ -464,7 +441,6 @@ baiza
 baize
 bake
 baked
-baker
 bakery
 baking
 balas
@@ -484,7 +460,6 @@ band
 banded
 bandit
 bandy
-bane
 bang
 banger
 banish
@@ -496,7 +471,6 @@ banter
 banyan
 banzai
 baobab
-barb
 barbed
 barbel
 barber
@@ -514,7 +488,6 @@ barker
 barky
 barley
 barn
-baron
 barong
 barony
 barter
@@ -527,7 +500,6 @@ based
 bash
 basic
 basics
-basil
 basin
 basis
 bask
@@ -568,7 +540,6 @@ beam
 beamy
 bean
 beanie
-bear
 beard
 bearer
 beast
@@ -577,7 +548,6 @@ beaten
 beater
 beauty
 beaver
-beck
 becket
 beckon
 become
@@ -625,8 +595,6 @@ bestir
 bestow
 beta
 betel
-beth
-bethel
 betray
 bevel
 bevy
@@ -675,11 +643,9 @@ biotic
 biotin
 biped
 bird
-birdie
 birl
 bise
 bisect
-bishop
 bison
 bisque
 bister
@@ -701,7 +667,6 @@ blank
 blare
 blase
 blast
-blaze
 blazer
 bleach
 bleak
@@ -744,7 +709,6 @@ boat
 boater
 bobcat
 bock
-bode
 bodega
 bodice
 bodied
@@ -832,20 +796,16 @@ brace
 braced
 bracer
 bract
-brad
 brae
 brag
 braid
 brail
-brain
 brainy
 braise
 brake
 braky
 bran
 brand
-brandy
-brant
 brash
 brave
 bravo
@@ -865,8 +825,6 @@ bregma
 breve
 brevet
 brew
-brewer
-briar
 briard
 bribe
 briber
@@ -887,7 +845,6 @@ brisk
 brit
 broach
 broad
-brogan
 broil
 broke
 broken
@@ -948,7 +905,6 @@ burial
 buried
 burin
 burke
-burl
 burlap
 burled
 burn
@@ -972,7 +928,6 @@ busker
 buskin
 busman
 bust
-buster
 busy
 butane
 butler
@@ -1035,13 +990,11 @@ cancel
 cancer
 candid
 candor
-candy
 cane
 cangue
 canine
 canker
 canoe
-canon
 canopy
 cant
 canter
@@ -1050,7 +1003,6 @@ canton
 cantor
 canty
 canvas
-canyon
 cape
 caper
 capful
@@ -1071,11 +1023,9 @@ caret
 carful
 cargo
 carhop
-carina
 caring
 carnal
 carob
-carol
 carom
 carp
 carpal
@@ -1083,16 +1033,13 @@ carpel
 carper
 carpet
 cart
-carter
 carton
 carve
 carved
 casaba
-case
 cased
 casein
 casern
-cash
 cashed
 cashew
 casing
@@ -1129,7 +1076,6 @@ cayuse
 cease
 cecal
 cecum
-cedar
 cedarn
 cedi
 ceibo
@@ -1157,7 +1103,6 @@ cert
 cervix
 cesium
 chacma
-chad
 chador
 chaeta
 chafe
@@ -1171,7 +1116,6 @@ chalk
 chalky
 champ
 chanar
-chance
 chancy
 change
 chant
@@ -1181,9 +1125,7 @@ chapel
 char
 chard
 charge
-charm
 chart
-chase
 chaser
 chasm
 chaste
@@ -1212,11 +1154,9 @@ child
 chili
 chime
 chin
-china
 chine
 chink
 chino
-chip
 chirk
 chirp
 chirpy
@@ -1242,11 +1182,9 @@ chord
 chorea
 choric
 chorus
-chosen
 chough
 chow
 chub
-chuck
 chufa
 chug
 chum
@@ -1297,7 +1235,6 @@ clast
 clause
 claw
 clawed
-clay
 clayey
 clean
 clear
@@ -1344,7 +1281,6 @@ cloudy
 clout
 clove
 cloven
-clover
 clown
 cloy
 cloze
@@ -1359,7 +1295,6 @@ coact
 coal
 coapt
 coarse
-coast
 coat
 coated
 coati
@@ -1398,8 +1333,6 @@ colon
 colony
 color
 colors
-colt
-colter
 column
 coma
 comate
@@ -1440,7 +1373,6 @@ copout
 copra
 copula
 copy
-coral
 corbel
 cord
 corded
@@ -1489,7 +1421,6 @@ course
 court
 cousin
 couth
-cove
 coven
 cover
 covert
@@ -1552,7 +1483,6 @@ creole
 crepe
 cresol
 crest
-crew
 crib
 crick
 crier
@@ -1650,16 +1580,12 @@ dacoit
 dada
 dado
 daedal
-daemon
 dagame
-dahlia
 daily
 dainty
 dairy
 dais
-daisy
 dalasi
-dale
 daleth
 damage
 damask
@@ -1687,7 +1613,6 @@ darnel
 darner
 dart
 darter
-dash
 dashed
 data
 date
@@ -1699,13 +1624,11 @@ daub
 dauber
 daunt
 davit
-dawn
 daybed
 dayboy
 days
 daze
 dazed
-deacon
 dead
 deaden
 deadly
@@ -1713,7 +1636,6 @@ deaf
 deafen
 deal
 dealer
-dean
 dear
 dearly
 death
@@ -1736,7 +1658,6 @@ decent
 decide
 decile
 deck
-decker
 declaw
 deco
 decoct
@@ -1771,7 +1692,6 @@ delay
 delete
 delf
 delist
-delta
 deluge
 deluxe
 demand
@@ -1783,7 +1703,6 @@ demur
 dengue
 denial
 denier
-denim
 denote
 dense
 dent
@@ -1806,7 +1725,6 @@ dermis
 derv
 desert
 design
-desire
 desk
 desmid
 desorb
@@ -1827,7 +1745,6 @@ devote
 devour
 devout
 dewlap
-dexter
 dhak
 dhawa
 dhole
@@ -1846,7 +1763,6 @@ dicker
 dickey
 dicky
 dicot
-diesel
 diet
 dieter
 digest
@@ -1873,7 +1789,6 @@ dioxin
 dipole
 direct
 dirge
-dirk
 dirt
 dirty
 disa
@@ -1897,15 +1812,12 @@ diver
 divert
 divest
 divide
-divine
 diving
 divot
-dixie
 dobra
 dobson
 docent
 docile
-dock
 docket
 doctor
 dodge
@@ -1954,7 +1866,6 @@ doughy
 dour
 dourly
 douse
-dove
 dowdy
 dowel
 dower
@@ -1971,7 +1882,6 @@ drafty
 drag
 dragon
 drain
-drake
 dram
 drama
 drape
@@ -1982,7 +1892,6 @@ drawer
 drawl
 drawn
 dray
-dream
 dreamy
 dredge
 dreg
@@ -2023,7 +1932,6 @@ dueler
 duet
 dugong
 dugout
-duke
 dulcet
 dulse
 dumb
@@ -2044,7 +1952,6 @@ dusk
 dusky
 dust
 duster
-dusty
 duty
 dwarf
 dyadic
@@ -2057,7 +1964,6 @@ eagle
 eaglet
 eared
 earful
-earl
 early
 earn
 earned
@@ -2075,9 +1981,7 @@ eating
 eaves
 eblis
 ebon
-ebony
 ecarte
-echo
 echoic
 eclair
 eclat
@@ -2095,11 +1999,9 @@ editor
 educe
 egoism
 egret
-eider
 eidos
 either
 eject
-elan
 eland
 elapid
 elapse
@@ -2126,13 +2028,10 @@ embalm
 embank
 embark
 embed
-ember
 embody
 emend
 emerge
-emery
 emetic
-emir
 emit
 emote
 empire
@@ -2193,7 +2092,6 @@ erbium
 erect
 ergo
 ergot
-erica
 ermine
 erode
 eroded
@@ -2205,7 +2103,6 @@ escape
 escort
 esker
 estate
-ester
 ethane
 ether
 ethic
@@ -2221,7 +2118,6 @@ evade
 even
 evenly
 event
-ever
 evert
 evict
 evil
@@ -2267,7 +2163,6 @@ eyelet
 eyelid
 eyes
 eyrir
-fabian
 fable
 fabled
 fabric
@@ -2291,7 +2186,6 @@ faint
 fair
 fairly
 fairy
-faith
 fake
 fakery
 fakir
@@ -2339,7 +2233,6 @@ fauna
 favism
 favor
 favus
-fawn
 faze
 fear
 feast
@@ -2357,7 +2250,6 @@ felon
 felony
 felt
 felted
-female
 femur
 fence
 fencer
@@ -2366,7 +2258,6 @@ fender
 feral
 feria
 ferial
-fern
 ferned
 ferule
 fescue
@@ -2423,7 +2314,6 @@ firm
 fisc
 fiscal
 fish
-fisher
 fishy
 fist
 fitful
@@ -2523,9 +2413,7 @@ foray
 forbid
 force
 forced
-ford
 fore
-forest
 forge
 forger
 forget
@@ -2542,7 +2430,6 @@ fort
 forte
 forty
 forum
-foster
 foul
 found
 four
@@ -2555,7 +2442,6 @@ frame
 framed
 framer
 franc
-frank
 frap
 fraud
 fray
@@ -2640,7 +2526,6 @@ gala
 galago
 galax
 galaxy
-gale
 galea
 galena
 galere
@@ -2662,7 +2547,6 @@ garage
 garden
 garlic
 garner
-garnet
 garter
 gasbag
 gasify
@@ -2676,7 +2560,6 @@ gather
 gauche
 gaucho
 gaudy
-gauge
 gaur
 gauze
 gavel
@@ -2694,9 +2577,7 @@ gecko
 geisha
 geld
 gender
-gene
 genet
-geneva
 genial
 genic
 genie
@@ -2727,7 +2608,6 @@ gilt
 gimbal
 gimel
 gimlet
-ginger
 gird
 girder
 girl
@@ -2750,7 +2630,6 @@ glazed
 gleam
 gleba
 glebe
-glen
 glial
 glib
 glibly
@@ -2829,7 +2708,6 @@ govern
 gown
 gowned
 grab
-grace
 grad
 grade
 graded
@@ -2841,7 +2719,6 @@ gram
 grama
 grand
 grange
-grant
 grape
 grapey
 graph
@@ -2854,7 +2731,6 @@ gravel
 graven
 graver
 gravy
-gray
 grayly
 graze
 grazed
@@ -2863,7 +2739,6 @@ greasy
 great
 greave
 grebe
-grey
 grid
 grief
 grieve
@@ -2958,7 +2833,6 @@ half
 halide
 halite
 halma
-halo
 halon
 halt
 halter
@@ -2972,7 +2846,6 @@ handed
 handy
 hang
 hanger
-hank
 hanker
 hansom
 haply
@@ -2980,7 +2853,6 @@ haptic
 harbor
 hard
 harden
-hardy
 hare
 harem
 hark
@@ -3003,7 +2875,6 @@ hauler
 haulm
 haunt
 have
-haven
 havoc
 hawala
 hawk
@@ -3012,8 +2883,6 @@ hawser
 haying
 haymow
 hazard
-haze
-hazel
 hazily
 head
 headed
@@ -3031,7 +2900,6 @@ hearty
 heat
 heated
 heater
-heath
 heaume
 heave
 heaver
@@ -3060,7 +2928,6 @@ hemp
 hempen
 henbit
 hence
-henry
 herald
 herb
 herbal
@@ -3121,17 +2988,13 @@ holism
 holy
 home
 homely
-homer
 homily
 homing
 hominy
 hone
 honest
-honey
 honk
 honker
-honor
-hope
 hoper
 horary
 horde
@@ -3163,7 +3026,6 @@ howler
 hoya
 hubcap
 hubris
-huck
 hudud
 huge
 huitre
@@ -3183,7 +3045,6 @@ hunger
 hunk
 hunt
 hunted
-hunter
 hurl
 hurt
 hush
@@ -3252,8 +3113,6 @@ indene
 indent
 index
 indict
-indie
-indigo
 indium
 induce
 induct
@@ -3266,7 +3125,6 @@ infirm
 infix
 inform
 infuse
-inga
 ingot
 inhale
 inhere
@@ -3320,7 +3178,6 @@ ipecac
 irate
 irenic
 iridic
-iris
 iritic
 iritis
 iron
@@ -3338,14 +3195,11 @@ isopod
 italic
 item
 ivied
-ivory
 izar
 jabiru
 jabot
-jack
 jackal
 jacket
-jade
 jaded
 jaeger
 jaguar
@@ -3355,19 +3209,14 @@ jampan
 jampot
 japan
 jargon
-jasper
 jati
-jawan
 jawed
-jean
 jerboa
 jerkin
 jerky
-jersey
 jest
 jester
 jetsam
-jewel
 jiao
 jibe
 jigsaw
@@ -3389,7 +3238,6 @@ joke
 joker
 jolt
 jolted
-jonah
 jorum
 joule
 joust
@@ -3409,7 +3257,6 @@ julep
 jump
 jumper
 junco
-junior
 junk
 junket
 jupati
@@ -3421,7 +3268,6 @@ just
 jute
 kabob
 kaki
-kale
 kalmia
 kanzu
 kaon
@@ -3430,7 +3276,6 @@ kapok
 kapuka
 karat
 karate
-karma
 kasbah
 kasha
 kauri
@@ -3441,7 +3286,6 @@ keloid
 kelp
 kelpie
 kelpy
-kelvin
 kenaf
 kepi
 kerion
@@ -3471,12 +3315,10 @@ kimono
 kina
 kinase
 kind
-king
 kinin
 kink
 kinky
 kino
-kirk
 kirpan
 kismet
 kitbag
@@ -3514,7 +3356,6 @@ kowtow
 kraft
 krait
 krigia
-kris
 krubi
 kudu
 kudzu
@@ -3538,7 +3379,6 @@ lack
 lackey
 lactic
 lacuna
-lacy
 laden
 ladle
 lady
@@ -3562,14 +3402,12 @@ lamina
 lamp
 lanai
 lanate
-lance
 lancer
 lancet
 land
 landau
 landed
 lander
-lane
 langur
 lank
 lanseh
@@ -3608,7 +3446,6 @@ latish
 lats
 laud
 laugh
-laurel
 lava
 lavage
 lave
@@ -3650,12 +3487,10 @@ leaven
 lectin
 lector
 ledge
-ledger
 left
 legal
 legate
 legato
-legend
 legion
 legs
 legume
@@ -3670,7 +3505,6 @@ lenten
 lentic
 lentil
 lento
-leone
 leper
 lepton
 lerot
@@ -3683,9 +3517,7 @@ levity
 levy
 lewd
 lexeme
-lexis
 liable
-liana
 liar
 libel
 libido
@@ -3715,7 +3547,6 @@ liking
 likuta
 lilac
 lilt
-lily
 liman
 limb
 limbed
@@ -3731,8 +3562,6 @@ limpa
 limpet
 limpid
 linage
-linden
-lindy
 line
 lineal
 linear
@@ -3745,7 +3574,6 @@ lingam
 linger
 linin
 lining
-link
 lint
 lion
 lionet
@@ -3774,7 +3602,6 @@ liver
 livery
 livid
 living
-liza
 lizard
 loach
 load
@@ -3820,7 +3647,6 @@ loligo
 loment
 lonely
 loner
-long
 longan
 longer
 lope
@@ -3836,7 +3662,6 @@ lota
 loti
 lotic
 lotion
-lotus
 louche
 loud
 louden
@@ -3850,7 +3675,6 @@ lout
 louvar
 louver
 lovage
-love
 loved
 lovely
 lover
@@ -3859,7 +3683,6 @@ lowboy
 lower
 lowest
 lowset
-loyal
 luau
 lucid
 luck
@@ -3927,18 +3750,15 @@ mailer
 maim
 maimed
 main
-major
 make
 maker
 makeup
 making
 mako
 malady
-male
 maleo
 malice
 malign
-malik
 malope
 malt
 malted
@@ -3970,32 +3790,23 @@ manual
 manul
 manure
 many
-maple
-mara
 maraca
 marang
 maraud
-marc
-marcel
 mare
 margay
 margin
-marina
 marine
-mark
 marked
 marker
 market
 markup
 marl
-marlin
 marly
 marmot
 marten
-martin
 marumi
 marupa
-marvel
 mascot
 maser
 mash
@@ -4004,7 +3815,6 @@ mashie
 masjid
 mask
 masked
-mason
 mast
 masted
 master
@@ -4023,7 +3833,6 @@ mauler
 maund
 mauve
 maxi
-maxim
 mayeng
 mayhaw
 mayhem
@@ -4056,7 +3865,6 @@ megilp
 megohm
 meld
 melena
-melody
 melon
 melosa
 melt
@@ -4080,7 +3888,6 @@ mentum
 menu
 meow
 mercer
-mercy
 mere
 merely
 merino
@@ -4123,7 +3930,6 @@ miler
 milieu
 milk
 milky
-milo
 milord
 milt
 mime
@@ -4162,7 +3968,6 @@ misfit
 mishap
 miso
 mist
-misty
 misuse
 mite
 miter
@@ -4215,7 +4020,6 @@ monk
 monkey
 mono
 mons
-monte
 mope
 moped
 moral
@@ -4353,7 +4157,6 @@ nausea
 naval
 nave
 navel
-navy
 nawab
 nazi
 nazify
@@ -4373,7 +4176,6 @@ negro
 negus
 neigh
 nekton
-nelson
 neon
 nephew
 nerd
@@ -4393,7 +4195,6 @@ newly
 news
 newsy
 newt
-newton
 next
 nexus
 niacin
@@ -4401,7 +4202,6 @@ nicad
 nice
 nicely
 niche
-nick
 nickel
 nidus
 niece
@@ -4415,7 +4215,6 @@ ninon
 nipa
 niqab
 nisi
-noble
 nobly
 nocent
 node
@@ -4449,7 +4248,6 @@ notion
 nougat
 noun
 nous
-nova
 novate
 novel
 novena
@@ -4495,7 +4293,6 @@ obolus
 obtain
 obtund
 obtuse
-ocean
 ocelot
 ocher
 octal
@@ -4525,7 +4322,6 @@ okra
 olden
 oldie
 oldish
-olive
 ology
 ombu
 omega
@@ -4540,7 +4336,6 @@ onrush
 onset
 onside
 opah
-opal
 opaque
 open
 opened
@@ -4643,7 +4438,6 @@ packet
 padauk
 paean
 pagan
-page
 paging
 pagoda
 paid
@@ -4669,7 +4463,6 @@ pane
 panel
 pang
 panic
-pansy
 pant
 pantie
 panto
@@ -4764,7 +4557,6 @@ peaky
 peal
 peanut
 pear
-pearl
 pearly
 peat
 peaty
@@ -4817,7 +4609,6 @@ phenol
 phial
 phobia
 phobic
-phoebe
 phon
 phone
 phonic
@@ -4837,7 +4628,6 @@ picul
 pidgin
 piece
 pier
-pierce
 pierid
 pieta
 piety
@@ -4847,7 +4637,6 @@ pignut
 pika
 pike
 pilaf
-pilar
 pile
 pileup
 pilfer
@@ -4875,7 +4664,6 @@ pious
 pipage
 pipal
 pipe
-piper
 pipet
 piping
 pipit
@@ -5010,7 +4798,6 @@ porose
 porous
 port
 portal
-porter
 pose
 posed
 poser
@@ -5063,7 +4850,6 @@ primer
 primly
 primo
 primus
-prince
 prink
 print
 prion
@@ -5097,7 +4883,6 @@ prude
 prune
 pruner
 pruno
-psalm
 pseudo
 psoas
 psocid
@@ -5235,7 +5020,6 @@ ragout
 raid
 raider
 rail
-rain
 raise
 raised
 raiser
@@ -5284,7 +5068,6 @@ ratite
 ravage
 rave
 ravel
-raven
 raver
 ravine
 raving
@@ -5305,7 +5088,6 @@ rear
 rearm
 reason
 rebate
-rebel
 rebind
 rebozo
 rebuke
@@ -5359,7 +5141,6 @@ rehash
 rehear
 reheat
 reify
-reign
 rein
 reject
 rejoin
@@ -5378,7 +5159,6 @@ remain
 remake
 remand
 remark
-remedy
 remind
 remise
 remit
@@ -5460,7 +5240,6 @@ revue
 reward
 rewire
 rework
-rhea
 rhesus
 rheum
 rheumy
@@ -5472,17 +5251,12 @@ ribier
 ribose
 rice
 ricer
-rich
 ricin
-rick
-rickey
 rictus
 ride
 rider
-ridge
 ridged
 riding
-ridley
 riel
 rifle
 rifled
@@ -5498,7 +5272,6 @@ ringed
 ringer
 rink
 rinse
-riot
 rioter
 ripe
 ripely
@@ -5514,24 +5287,19 @@ ritual
 ritz
 ritzy
 rival
-river
 rivet
 roach
 road
 roads
-roan
 roar
 roarer
 roast
 robalo
 robe
-robin
 roble
 robust
-rock
 rocker
 rocket
-rocky
 rococo
 rodent
 rodeo
@@ -5539,7 +5307,6 @@ rogue
 roil
 role
 romaic
-roman
 romp
 romper
 rondo
@@ -5550,9 +5317,7 @@ ropey
 roping
 ropy
 rosary
-rose
 rosin
-rosita
 rota
 rotary
 rotate
@@ -5570,16 +5335,13 @@ route
 router
 roux
 rover
-rowan
 rowel
 rowing
-royal
 rubato
 rubel
 rubify
 ruble
 rubric
-ruby
 ruck
 ruga
 rugby
@@ -5603,20 +5365,16 @@ runway
 rupiah
 rural
 ruse
-rush
 rusher
 rushy
 rust
 rusted
 rustic
-rusty
 rutile
 saber
 sabicu
 sabin
-sable
 sabot
-sabra
 sabre
 sachem
 sachet
@@ -5633,13 +5391,10 @@ safe
 safely
 safety
 saga
-sage
 sago
 sahib
 saiga
 sail
-sailor
-saint
 sake
 saki
 salad
@@ -5665,7 +5420,6 @@ salve
 salver
 salvo
 salwar
-samara
 samba
 sambar
 same
@@ -5706,7 +5460,6 @@ savor
 savory
 sawm
 sawpit
-sawyer
 saying
 scab
 scad
@@ -5746,7 +5499,6 @@ scorer
 scoter
 scour
 scours
-scout
 scow
 scowl
 scud
@@ -5816,7 +5568,6 @@ sequel
 sequin
 serape
 seraph
-serene
 serf
 serge
 serger
@@ -5837,7 +5588,6 @@ sesame
 sestet
 seta
 setup
-seven
 sever
 severe
 sewage
@@ -5852,7 +5602,6 @@ sextet
 sexton
 sexual
 sexy
-shad
 shade
 shaded
 shadow
@@ -5977,7 +5726,6 @@ sinter
 sinus
 siphon
 sirdar
-sire
 siren
 siris
 sisal
@@ -6082,7 +5830,6 @@ smiley
 smilo
 smirk
 smite
-smith
 smock
 smog
 smoke
@@ -6288,7 +6035,6 @@ stand
 stanza
 stapes
 staple
-star
 stare
 starer
 stark
@@ -6347,15 +6093,11 @@ stole
 stolon
 stoma
 stomp
-stone
 stoner
 stop
 storax
 store
 stork
-storm
-stormy
-story
 stoup
 stout
 stove
@@ -6398,7 +6140,6 @@ sulcus
 sulfur
 sulk
 sulky
-sultan
 sumac
 sumo
 sump
@@ -6487,12 +6228,10 @@ take
 taken
 taker
 takin
-tala
 talc
 talcum
 talent
 talk
-talon
 talus
 tamale
 tame
@@ -6538,7 +6277,6 @@ tauten
 tautly
 tautog
 tavern
-tawny
 tawse
 taxer
 taxi
@@ -6585,7 +6323,6 @@ terete
 term
 termer
 tern
-tesla
 test
 testa
 tested
@@ -6634,7 +6371,6 @@ thumb
 thump
 thunk
 thus
-tiara
 tibia
 tibial
 tick
@@ -6647,7 +6383,6 @@ tidy
 tied
 tier
 tiered
-tiger
 tiglon
 tilde
 tile
@@ -6690,7 +6425,6 @@ titi
 title
 tiyin
 toast
-toby
 tocsin
 today
 tody
@@ -6747,7 +6481,6 @@ townie
 toxic
 toxin
 toyon
-trace
 tracer
 track
 tract
@@ -6778,7 +6511,6 @@ tremor
 trendy
 trepan
 trews
-trey
 triage
 trial
 tribal
@@ -6815,18 +6547,15 @@ trot
 trough
 trout
 trowel
-troy
 truant
 truck
 trudge
-true
 truism
 truly
 trump
 trunk
 trust
 trusty
-truth
 trying
 tsoris
 tsuris
@@ -6837,7 +6566,6 @@ tuber
 tubule
 tuck
 tucked
-tucker
 tudung
 tufa
 tuft
@@ -6862,7 +6590,6 @@ turgor
 turkey
 turn
 turned
-turner
 turnip
 tusk
 tusked
@@ -6944,7 +6671,6 @@ unhewn
 unholy
 unify
 union
-unique
 unisex
 unison
 unit
@@ -7065,7 +6791,6 @@ vanda
 vandal
 vane
 vanish
-vanity
 vapid
 vapor
 vara
@@ -7088,7 +6813,6 @@ veined
 velar
 veld
 velour
-velvet
 venom
 venous
 vent
@@ -7103,7 +6827,6 @@ verge
 verger
 verify
 verily
-verity
 vermin
 vermis
 vernal
@@ -7127,7 +6850,6 @@ vibrio
 vicar
 vice
 victim
-victor
 vicuna
 video
 view
@@ -7140,8 +6862,6 @@ vine
 vinify
 vinous
 viol
-viola
-violet
 violin
 viper
 virago
@@ -7194,7 +6914,6 @@ voyage
 voyeur
 vulva
 vulvar
-wade
 waders
 wadi
 wading
@@ -7216,7 +6935,6 @@ waker
 waking
 wale
 walk
-walker
 walnut
 walrus
 wampum
@@ -7230,7 +6948,6 @@ wanted
 wanter
 wanton
 wapiti
-ward
 warden
 warder
 ware
@@ -7238,7 +6955,6 @@ warily
 warm
 warmed
 warn
-warner
 warp
 warped
 wart
@@ -7285,7 +7001,6 @@ welder
 welt
 welter
 wend
-west
 wether
 whack
 whale
@@ -7335,7 +7050,6 @@ wincey
 wind
 winder
 window
-windy
 wine
 winery
 wing
@@ -7343,7 +7057,6 @@ winged
 winger
 wink
 winker
-winter
 winy
 wipe
 wiper
@@ -7352,7 +7065,6 @@ wired
 wirer
 wiring
 wiry
-wisdom
 wise
 wisely
 wisent
@@ -7383,7 +7095,6 @@ wrap
 wrath
 wreath
 wreck
-wren
 wrest
 wring
 wrist
@@ -7436,7 +7147,6 @@ youth
 yowl
 yuan
 yurt
-zaire
 zakat
 zamia
 zany

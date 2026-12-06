@@ -6,6 +6,13 @@ Bimil uses list of banned words from [Banned Word List](http://www.bannedwordlis
 website. [Downloaded file](http://www.bannedwordlist.com/lists/swearWords.txt)
 is adjusted for case.
 
+### Popular Baby Names
+
+Bimil also uses list of the common names from United States [Social Security Administration](https://www.ssa.gov/OACT/babynames/limits.html)
+website. [Downloaded file](https://www.ssa.gov/OACT/babynames/names.zip) is
+extracted used to filter other word lists.
+
+
 ### WordNet
 
 Bimil uses word list extracted from [WordNet database](https://wordnet.princeton.edu/download/current-version)
@@ -13,16 +20,6 @@ website. [Downloaded file](https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar
 is extracted and only `data*` files are used. All unique words between 4 and 6
 characters without any consecutive repeating characters and without more than
 two consecutive consonants are then extracted.
-
-
-### Popular Baby Names
-
-Bimil also uses list of the most common names for the year 2000 onward, available
-from United States [Social Security Administration](https://www.ssa.gov/OACT/babynames/limits.html)
-website. [Downloaded file](https://www.ssa.gov/OACT/babynames/names.zip) is
-extracted and only files from 2000 onward are used. Unique names used more than
-113 times in any given year, with length between 4 and 6 characters, and without
-any consecutive consonants or vowels, are extracted.
 
 
 ### Books

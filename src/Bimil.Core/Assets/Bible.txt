@@ -33,7 +33,6 @@ amazed
 ambush
 amend
 among
-angel
 angels
 anger
 anoint
@@ -61,7 +60,6 @@ bade
 bake
 baked
 baken
-baker
 bald
 band
 bank
@@ -76,7 +74,6 @@ bath
 bathe
 beam
 beams
-bear
 beast
 beat
 beaten
@@ -171,7 +168,6 @@ care
 carnal
 cart
 carved
-case
 cast
 caul
 cause
@@ -181,14 +177,11 @@ cave
 caves
 cease
 ceased
-cedar
 cedars
 chain
 chains
-chance
 change
 charge
-chase
 chased
 check
 cherub
@@ -197,13 +190,11 @@ child
 choice
 choked
 chose
-chosen
 cieled
 cities
 city
 clap
 clave
-clay
 clean
 clear
 cleave
@@ -217,12 +208,10 @@ cloud
 clouds
 cloudy
 coals
-coast
 coat
 coats
 cold
 colour
-colt
 come
 comely
 coming
@@ -259,7 +248,6 @@ damsel
 danger
 dare
 dark
-dash
 dashed
 daubed
 days
@@ -284,7 +272,6 @@ deny
 depart
 deputy
 desert
-desire
 device
 devil
 devils
@@ -295,7 +282,6 @@ died
 direct
 divers
 divide
-divine
 doer
 doers
 dogs
@@ -307,7 +293,6 @@ doth
 double
 doubt
 dough
-dove
 down
 dragon
 drams
@@ -316,9 +301,7 @@ drave
 draw
 drawn
 dread
-dream
 dreams
-drew
 dried
 drink
 drive
@@ -326,7 +309,6 @@ driven
 drop
 drove
 drunk
-duke
 dukes
 dumb
 dung
@@ -370,7 +352,6 @@ equal
 escape
 eunuch
 even
-ever
 every
 evil
 evils
@@ -388,7 +369,6 @@ fail
 failed
 faint
 fair
-faith
 false
 fame
 family
@@ -404,7 +384,6 @@ fear
 feared
 feast
 felt
-female
 fenced
 fever
 field
@@ -486,16 +465,13 @@ gold
 golden
 gone
 gospel
-grace
 grain
-grant
 grape
 grapes
 grate
 grave
 graven
 graves
-gray
 great
 grew
 grief
@@ -533,7 +509,6 @@ hated
 hath
 hatred
 have
-haven
 having
 head
 heads
@@ -545,7 +520,6 @@ hear
 heart
 heat
 heave
-heaven
 heavy
 hedge
 heifer
@@ -573,16 +547,12 @@ hire
 hired
 hither
 hold
-holden
 hole
 holes
 holpen
 holy
 home
-homer
-honey
 honour
-hope
 hoped
 horn
 horse
@@ -607,7 +577,6 @@ iron
 island
 isles
 itself
-ivory
 jewels
 join
 joined
@@ -621,7 +590,6 @@ kept
 kids
 kind
 kine
-king
 knew
 knit
 knop
@@ -676,7 +644,6 @@ lift
 lifted
 like
 liken
-lily
 line
 linen
 lion
@@ -692,14 +659,12 @@ lodge
 lodged
 lofty
 loins
-long
 longed
 longer
 lose
 lost
 lots
 loud
-love
 loved
 lovers
 lower
@@ -713,10 +678,8 @@ maids
 make
 maker
 making
-male
 males
 many
-mark
 marked
 master
 mean
@@ -725,7 +688,6 @@ meat
 melt
 melted
 memory
-mercy
 mete
 milk
 mind
@@ -766,7 +728,6 @@ named
 names
 nation
 nature
-navy
 near
 neck
 nets
@@ -775,7 +736,6 @@ next
 nigh
 nine
 ninety
-noble
 nobles
 noise
 none
@@ -789,8 +749,6 @@ obey
 obeyed
 obtain
 often
-olive
-omer
 once
 ones
 only
@@ -825,7 +783,6 @@ perish
 person
 piece
 pieces
-pierce
 pine
 pins
 pipes
@@ -850,7 +807,6 @@ pluck
 point
 poison
 pomp
-porter
 post
 pots
 pound
@@ -866,7 +822,6 @@ preach
 prey
 price
 pride
-prince
 print
 prison
 profit
@@ -888,7 +843,6 @@ quit
 quite
 quiver
 rage
-rain
 rained
 raise
 raised
@@ -896,7 +850,6 @@ rams
 ransom
 rate
 rather
-raven
 razor
 reach
 read
@@ -905,14 +858,12 @@ realm
 reap
 reared
 reason
-rebel
 rebuke
 reckon
 refuge
 refund
 refuse
 region
-reign
 reins
 remain
 remove
@@ -928,7 +879,6 @@ resist
 return
 reveal
 revive
-rich
 riches
 ride
 rider
@@ -937,19 +887,15 @@ riding
 rise
 risen
 rising
-river
 rivers
 roar
 robe
-rock
 rode
 rods
 ropes
-rose
 rough
 round
 rows
-royal
 ruin
 rule
 ruled
@@ -958,10 +904,8 @@ rulers
 rumour
 safe
 safely
-said
 sail
 sailed
-saint
 saith
 sake
 sakes
@@ -991,7 +935,6 @@ send
 sent
 serve
 served
-seven
 sever
 shadow
 shake
@@ -1093,7 +1036,6 @@ spoken
 spot
 stairs
 stand
-star
 stars
 state
 states
@@ -1110,14 +1052,11 @@ stir
 stock
 stole
 stolen
-stone
 stoned
 stones
 stony
 stop
 store
-storm
-stormy
 stump
 submit
 such
@@ -1201,10 +1140,8 @@ tribe
 tribes
 tried
 trode
-true
 truly
 trust
-truth
 tumult
 turn
 turned
@@ -1230,7 +1167,6 @@ vain
 vale
 valour
 value
-vanity
 veil
 verily
 very
@@ -1316,10 +1252,8 @@ wind
 window
 wine
 wing
-winter
 wipe
 wiped
-wisdom
 wise
 wisely
 wiser

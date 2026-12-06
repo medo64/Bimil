@@ -49,7 +49,6 @@ amuse
 amused
 amuses
 anew
-angel
 anger
 animal
 anyone
@@ -69,7 +68,6 @@ atoned
 augur
 aunt
 author
-autumn
 avail
 avenue
 avoid
@@ -83,7 +81,6 @@ away
 awed
 awful
 awoke
-baby
 back
 backed
 bade
@@ -98,13 +95,10 @@ based
 basin
 basis
 basket
-bear
 bearer
 bears
 beat
-beau
 beauty
-beaux
 became
 become
 beds
@@ -157,7 +151,6 @@ bowing
 bows
 boyish
 boys
-brain
 breach
 bread
 break
@@ -190,7 +183,6 @@ cared
 cares
 caring
 caro
-case
 cases
 cast
 cause
@@ -201,11 +193,9 @@ ceased
 chain
 chair
 chaise
-chance
 change
 chapel
 charge
-charm
 chat
 cheap
 cheat
@@ -214,7 +204,6 @@ chief
 child
 choice
 chose
-chosen
 chuse
 chuses
 civil
@@ -285,7 +274,6 @@ dares
 daring
 dark
 darted
-dash
 date
 dated
 days
@@ -317,7 +305,6 @@ depend
 derive
 desert
 design
-desire
 detach
 detail
 detain
@@ -338,7 +325,6 @@ dishes
 dismal
 dispel
 divide
-divine
 doat
 doctor
 does
@@ -358,9 +344,7 @@ drawer
 drawn
 draws
 dread
-dream
 dreamt
-drew
 drink
 drive
 driven
@@ -369,7 +353,6 @@ drops
 dropt
 drove
 drunk
-duke
 duly
 dupe
 duped
@@ -389,7 +372,6 @@ easily
 east
 easy
 eating
-echo
 edge
 edged
 either
@@ -418,7 +400,6 @@ equal
 escape
 even
 event
-ever
 every
 evil
 evils
@@ -446,7 +427,6 @@ faint
 fair
 fairer
 fairly
-faith
 false
 fame
 family
@@ -469,7 +449,6 @@ fear
 feared
 fears
 felt
-female
 fever
 fewer
 fidget
@@ -516,7 +495,6 @@ foul
 found
 four
 frame
-frank
 freind
 fresh
 fret
@@ -565,16 +543,13 @@ gout
 gouty
 govern
 gown
-grace
 graces
 grand
-grant
 grave
 gravel
 graver
 great
 grew
-grey
 grief
 grieve
 ground
@@ -638,7 +613,6 @@ hold
 hole
 home
 honour
-hope
 hoped
 hopes
 hoping
@@ -695,7 +669,6 @@ juster
 kept
 kind
 kinder
-king
 knew
 knock
 know
@@ -712,7 +685,6 @@ lament
 lamp
 land
 landed
-lane
 lanes
 large
 larger
@@ -736,7 +708,6 @@ least
 leave
 leaves
 left
-legacy
 legal
 lend
 lent
@@ -773,7 +744,6 @@ lock
 lodges
 lofty
 loin
-long
 longed
 longer
 lose
@@ -782,7 +752,6 @@ lost
 loud
 louder
 loudly
-love
 loved
 lovely
 lover
@@ -808,11 +777,9 @@ manage
 manly
 many
 mare
-mark
 marked
 market
 master
-meadow
 meal
 mean
 meanly
@@ -824,14 +791,12 @@ member
 memory
 mend
 mental
-mercy
 mere
 merely
 merit
 merits
 mild
 mile
-miles
 mind
 mine
 minute
@@ -872,7 +837,6 @@ nation
 native
 nature
 naval
-navy
 near
 nearer
 nearly
@@ -889,7 +853,6 @@ nicely
 niece
 nieces
 nine
-noble
 nobly
 nobody
 nods
@@ -940,7 +903,6 @@ pacify
 pacing
 pack
 packed
-page
 pages
 paid
 pain
@@ -1045,7 +1007,6 @@ quit
 quite
 quiz
 rage
-rain
 rained
 raise
 raised
@@ -1077,7 +1038,6 @@ refund
 refuse
 regain
 regret
-reign
 reject
 relate
 relied
@@ -1086,7 +1046,6 @@ relish
 rely
 remain
 remark
-remedy
 remind
 remote
 remove
@@ -1112,7 +1071,6 @@ retire
 return
 review
 revive
-rich
 richer
 riches
 ride
@@ -1124,13 +1082,11 @@ risen
 rises
 rising
 risk
-river
 rivet
 road
 roads
 roast
 rode
-rose
 rough
 round
 rouse
@@ -1151,8 +1107,6 @@ safe
 safely
 safer
 safety
-said
-sailor
 sake
 sale
 same
@@ -1192,7 +1146,6 @@ series
 serve
 served
 sets
-seven
 severe
 shade
 shadow
@@ -1311,12 +1264,9 @@ stept
 stir
 stole
 stolen
-stone
 stop
 stopt
 store
-storm
-story
 stout
 study
 stupid
@@ -1399,7 +1349,6 @@ touch
 tough
 tour
 town
-trace
 traced
 traces
 tragic
@@ -1411,11 +1360,9 @@ trial
 trick
 tried
 trifle
-true
 truer
 truly
 trust
-truth
 trying
 tumult
 turn
@@ -1454,7 +1401,6 @@ vain
 vainly
 value
 valued
-vanity
 varied
 vary
 vast
@@ -1527,9 +1473,7 @@ wind
 window
 wine
 wink
-winter
 wiping
-wisdom
 wise
 wisely
 wiser

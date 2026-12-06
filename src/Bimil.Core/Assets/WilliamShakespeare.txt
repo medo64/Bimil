@@ -21,7 +21,6 @@ actors
 admit
 admits
 adopt
-adore
 advice
 advise
 afar
@@ -51,13 +50,10 @@ always
 amain
 amaze
 amazed
-amber
 ambush
 amend
-amity
 among
 amount
-angel
 angels
 anger
 anon
@@ -84,7 +80,6 @@ atone
 audit
 aunt
 author
-autumn
 avoid
 avouch
 awake
@@ -94,7 +89,6 @@ awful
 awhile
 babe
 babes
-baby
 back
 backed
 bade
@@ -126,7 +120,6 @@ bawdy
 beacon
 beam
 beams
-bear
 bears
 beast
 beat
@@ -172,7 +165,6 @@ bias
 bide
 bids
 bind
-bishop
 bite
 bites
 biting
@@ -181,7 +173,6 @@ blade
 blame
 blank
 blast
-blaze
 blazon
 bleak
 blew
@@ -225,7 +216,6 @@ boys
 brace
 brag
 brags
-brain
 brains
 brake
 brand
@@ -287,7 +277,6 @@ cares
 cart
 carve
 carved
-case
 casket
 cast
 cates
@@ -298,20 +287,16 @@ cave
 caves
 cavil
 cease
-cedar
 chafe
 chafed
 chain
 chains
 chair
 chairs
-chance
 change
 chapel
 chaps
 charge
-charm
-chase
 chased
 chaste
 chat
@@ -329,7 +314,6 @@ choked
 choler
 chop
 chose
-chosen
 cite
 cited
 cities
@@ -341,7 +325,6 @@ claims
 clap
 claps
 clasp
-clay
 clean
 clear
 clears
@@ -366,7 +349,6 @@ clown
 cloyed
 coal
 coals
-coast
 coat
 coats
 coil
@@ -387,7 +369,6 @@ cope
 copied
 copies
 copy
-coral
 corn
 corner
 corse
@@ -414,7 +395,6 @@ craves
 create
 credit
 crept
-crew
 cried
 cries
 crime
@@ -458,7 +438,6 @@ dark
 darken
 dart
 darted
-dash
 date
 days
 dead
@@ -496,7 +475,6 @@ deputy
 derive
 desert
 design
-desire
 detain
 detect
 device
@@ -524,7 +502,6 @@ dismal
 dive
 divers
 divide
-divine
 doctor
 does
 dogs
@@ -541,7 +518,6 @@ doting
 double
 doubly
 doubt
-dove
 doves
 down
 dowry
@@ -554,11 +530,9 @@ draw
 drawn
 draws
 dread
-dream
 dreams
 dreamt
 dregs
-drew
 dried
 drift
 drink
@@ -577,7 +551,6 @@ drunk
 ducat
 ducats
 dugs
-duke
 dukes
 dulcet
 duly
@@ -592,7 +565,6 @@ each
 eager
 eagle
 eagles
-earl
 early
 earn
 earned
@@ -605,7 +577,6 @@ easy
 eaten
 eating
 eats
-echo
 echoes
 edge
 edict
@@ -638,7 +609,6 @@ escape
 eunuch
 even
 event
-ever
 every
 evil
 evils
@@ -667,7 +637,6 @@ fair
 fairer
 fairly
 fairy
-faith
 falcon
 false
 fame
@@ -691,7 +660,6 @@ father
 fathom
 fault
 favour
-fawn
 fealty
 fear
 feared
@@ -700,7 +668,6 @@ feast
 feats
 feign
 felt
-female
 fence
 fery
 fever
@@ -776,7 +743,6 @@ fowl
 frail
 frame
 framed
-frank
 fray
 frenzy
 fresh
@@ -794,7 +760,6 @@ fruits
 fulfil
 fury
 future
-gage
 gain
 gait
 game
@@ -848,13 +813,11 @@ gorge
 gout
 govern
 gown
-grace
 graced
 graces
 graft
 grain
 grand
-grant
 grave
 graver
 graves
@@ -862,7 +825,6 @@ graze
 greasy
 great
 grew
-grey
 grief
 griefs
 grieve
@@ -934,7 +896,6 @@ heat
 heated
 heave
 heaved
-heaven
 heavy
 hedge
 heir
@@ -973,9 +934,7 @@ holy
 homage
 home
 homely
-honey
 honour
-hope
 hopes
 hoping
 horn
@@ -998,7 +957,6 @@ hung
 hunger
 hunt
 hunted
-hunter
 hurl
 hurt
 hush
@@ -1012,7 +970,6 @@ import
 impose
 impure
 incur
-infant
 infect
 inform
 injury
@@ -1030,10 +987,7 @@ irons
 island
 isle
 itself
-ivory
-jade
 jaws
-jewel
 jewels
 jocund
 join
@@ -1050,7 +1004,6 @@ kept
 keys
 kind
 kinder
-king
 kites
 knave
 knaves
@@ -1110,7 +1063,6 @@ least
 leave
 leaves
 left
-legacy
 legate
 legs
 lend
@@ -1133,7 +1085,6 @@ liked
 likely
 likes
 liking
-lily
 limb
 lime
 limed
@@ -1144,7 +1095,6 @@ lineal
 linen
 lines
 linger
-link
 lion
 lions
 lips
@@ -1171,7 +1121,6 @@ lodged
 lodges
 lofty
 logs
-long
 longed
 longer
 lose
@@ -1181,7 +1130,6 @@ losing
 lost
 loud
 lousy
-love
 loved
 lovely
 lover
@@ -1190,7 +1138,6 @@ loves
 loving
 lower
 lowly
-loyal
 luck
 lucky
 lump
@@ -1214,17 +1161,14 @@ make
 makes
 making
 malady
-male
 malice
 manage
 manly
 many
 mare
-mark
 marked
 market
 mart
-marvel
 mask
 masked
 masque
@@ -1244,7 +1188,6 @@ member
 memory
 mend
 mended
-mercy
 mere
 merely
 merit
@@ -1252,7 +1195,6 @@ merits
 metal
 mild
 mile
-miles
 milk
 mince
 mind
@@ -1264,7 +1206,6 @@ minute
 misery
 misled
 mist
-misty
 misuse
 moan
 mock
@@ -1318,7 +1259,6 @@ napkin
 nation
 native
 nature
-navy
 near
 nearer
 neat
@@ -1336,7 +1276,6 @@ nicely
 niece
 nigh
 nine
-noble
 nobler
 nobles
 nobly
@@ -1356,12 +1295,10 @@ oath
 obey
 object
 obtain
-ocean
 odious
 odours
 often
 oily
-olive
 omit
 once
 ones
@@ -1386,7 +1323,6 @@ paces
 pack
 packet
 pagan
-page
 paid
 pain
 pains
@@ -1419,7 +1355,6 @@ pawned
 paying
 pays
 peace
-pearl
 peck
 pence
 pent
@@ -1435,7 +1370,6 @@ pick
 picked
 piece
 pieces
-pierce
 pikes
 pile
 pilot
@@ -1481,7 +1415,6 @@ poison
 policy
 pomp
 port
-porter
 post
 posted
 potent
@@ -1503,7 +1436,6 @@ preys
 price
 pride
 prime
-prince
 print
 prison
 privy
@@ -1549,7 +1481,6 @@ rags
 rail
 railed
 rails
-rain
 rainy
 raise
 raised
@@ -1567,7 +1498,6 @@ rate
 rated
 rather
 rats
-raven
 ravish
 rays
 raze
@@ -1579,7 +1509,6 @@ realm
 reap
 rear
 reason
-rebel
 rebels
 rebuke
 reckon
@@ -1591,12 +1520,10 @@ refuse
 regal
 regent
 region
-reign
 rein
 relief
 relish
 remain
-remedy
 remote
 remove
 rend
@@ -1627,7 +1554,6 @@ revive
 revolt
 rheum
 ribs
-rich
 richer
 riches
 ride
@@ -1636,7 +1562,6 @@ rides
 riding
 rigour
 ring
-riot
 ripe
 rise
 risen
@@ -1646,7 +1571,6 @@ rites
 rival
 rivals
 rive
-river
 rivers
 road
 roar
@@ -1654,18 +1578,14 @@ roast
 robe
 robes
 robs
-rock
-rocky
 rode
 rogue
 rogues
-rose
 roses
 rough
 round
 rouse
 rout
-royal
 rubs
 rude
 rudely
@@ -1678,11 +1598,8 @@ ruler
 rules
 rumour
 runs
-rush
 rushes
 rust
-rusty
-sable
 sack
 sacred
 sadly
@@ -1690,11 +1607,8 @@ safe
 safely
 safer
 safety
-sage
-said
 sail
 sails
-saint
 saith
 sake
 sale
@@ -1702,7 +1616,6 @@ salt
 salute
 salve
 same
-sandy
 sans
 sauce
 saucy
@@ -1756,7 +1669,6 @@ serve
 served
 serves
 sets
-seven
 severe
 sexton
 shade
@@ -1823,7 +1735,6 @@ sinful
 sing
 sink
 sins
-sire
 sister
 sith
 sits
@@ -1914,7 +1825,6 @@ stale
 stalk
 stamp
 stand
-star
 stare
 stark
 stars
@@ -1942,16 +1852,12 @@ stirs
 stock
 stole
 stolen
-stone
 stones
 stony
 stop
 stops
 store
 stored
-storm
-stormy
-story
 stoup
 stout
 stuck
@@ -2011,7 +1917,6 @@ taste
 tasted
 taunt
 tavern
-tawny
 teach
 tear
 tears
@@ -2054,7 +1959,6 @@ thumb
 thus
 tide
 tied
-tiger
 tigers
 time
 timely
@@ -2082,7 +1986,6 @@ tower
 towers
 town
 toys
-trace
 trade
 tragic
 train
@@ -2105,14 +2008,11 @@ trod
 trot
 troth
 truant
-truce
-true
 truer
 truly
 trunk
 trust
 trusty
-truth
 tucket
 tumult
 tune
@@ -2169,7 +2069,6 @@ valour
 value
 valued
 values
-vanity
 vapour
 varlet
 vary
@@ -2180,25 +2079,21 @@ vaulty
 veil
 vein
 veins
-velvet
 venge
 venom
 vent
 verily
-verity
 verse
 verses
 very
 vials
 vice
 vices
-victor
 view
 vigour
 vile
 vilely
 vine
-violet
 virgin
 virtue
 visage
@@ -2301,16 +2196,13 @@ wilful
 wilt
 wind
 window
-windy
 wine
 wing
 winged
 wink
 wins
-winter
 wipe
 wiped
-wisdom
 wise
 wisely
 wiser
@@ -2346,7 +2238,6 @@ wrath
 wreak
 wreath
 wreck
-wren
 wring
 writ
 write

@@ -74,13 +74,6 @@ internal static class WordsLoader {
     }
 
     /// <summary>
-    /// Returns list of all words from the Names word source.
-    /// </summary>
-    internal static IReadOnlyList<string> GetFromNames() {
-        return NamesWords.Value;
-    }
-
-    /// <summary>
     /// Returns list of all words from the William Shakespeare word source.
     /// </summary>
     internal static IReadOnlyList<string> GetFromWilliamShakespeare() {
@@ -103,7 +96,7 @@ internal static class WordsLoader {
         try {
             var list = new List<string>();
             var dict = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
-            foreach (var words in new[] { GetFromBible(), GetFromEnglish(), GetFromJaneAusten(), GetFromNames(), GetFromWilliamShakespeare() }) {
+            foreach (var words in new[] { GetFromBible(), GetFromEnglish(), GetFromJaneAusten(), GetFromWilliamShakespeare() }) {
                 foreach (var word in words) {
                     if (!dict.ContainsKey(word)) {
                         dict.Add(word, null);
@@ -138,7 +131,6 @@ internal static class WordsLoader {
     private static readonly Lazy<IReadOnlyList<string>> BibleWords = new(() => GetWordsFromResource("Bible.txt"));
     private static readonly Lazy<IReadOnlyList<string>> EnglishWords = new(() => GetWordsFromResource("English.txt"));
     private static readonly Lazy<IReadOnlyList<string>> JaneAustenWords = new(() => GetWordsFromResource("JaneAusten.txt"));
-    private static readonly Lazy<IReadOnlyList<string>> NamesWords = new(() => GetWordsFromResource("Names.txt"));
     private static readonly Lazy<IReadOnlyList<string>> WilliamShakespeareWords = new(() => GetWordsFromResource("WilliamShakespeare.txt"));
 
     private static readonly Lazy<IReadOnlyList<string>> CommonPasswords = new(() => {
