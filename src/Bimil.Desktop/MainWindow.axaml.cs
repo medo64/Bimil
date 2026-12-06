@@ -209,10 +209,18 @@ internal partial class MainWindow : Window {
                 mnuItemAdd_Click(null!, null!);
                 break;
 
-            case (KeyModifiers.Alt, Key.E):
             case (KeyModifiers.None, Key.OemPipe):
             case (KeyModifiers.None, Key.Multiply):
+            case (KeyModifiers.None, Key.F2):
+                mnuItemEditOrView_Click(null, null!);
+                break;
+
+            case (KeyModifiers.Alt, Key.E):
                 mnuItemEdit_Click(null, null!);
+                break;
+
+            case (KeyModifiers.Alt, Key.V):
+                mnuItemView_Click(null, null!);
                 break;
 
             case (KeyModifiers.Alt, Key.R):
@@ -232,14 +240,6 @@ internal partial class MainWindow : Window {
 
             case (KeyModifiers.None, Key.F1):
                 mnuAppDropDown.IsSubMenuOpen = true;
-                break;
-
-            case (KeyModifiers.None, Key.F4):
-                lsbEntries_DoubleTapped(null, null!);
-                break;
-
-            case (KeyModifiers.Shift, Key.F4):
-                mnuItemEdit_Click(null, null!);
                 break;
 
             case (KeyModifiers.None, Key.F5):
@@ -437,12 +437,18 @@ internal partial class MainWindow : Window {
         }
     }
 
-    public async void mnuItemEdit_Click(object? sender, RoutedEventArgs e) {
-        if (mnuItemEdit.IsEnabled == false) { return; }
-        if (mnuItemEdit.IsVisible == false) {  // all "view" actions should call the view handler
+    public async void mnuItemEditOrView_Click(object? sender, RoutedEventArgs e) {
+        var isEditable = Settings.Current.EditableByDefault;
+        if (!mnuItemEdit.IsEnabled || !mnuItemEdit.IsVisible) { isEditable = false; }
+        if (isEditable) {
+            mnuItemEdit_Click(sender, e);
+        } else {
             mnuItemView_Click(sender, e);
-            return;
         }
+    }
+
+    public async void mnuItemEdit_Click(object? sender, RoutedEventArgs e) {
+        if (!mnuItemEdit.IsEnabled || !mnuItemEdit.IsVisible) { return; }
 
         if (lsbEntries.SelectedItem is ListBoxItem { Tag: EntryRecord selectedEntry }) {
             var frm = new EntryEditorWindow(selectedEntry, startReadonly: false, Document);
@@ -455,11 +461,15 @@ internal partial class MainWindow : Window {
     }
 
     public async void mnuItemView_Click(object? sender, RoutedEventArgs e) {
-        if (mnuItemView.IsEnabled == false) { return; }
+        if (!mnuItemView.IsEnabled || !mnuItemView.IsVisible) { return; }
 
         if (lsbEntries.SelectedItem is ListBoxItem { Tag: EntryRecord selectedEntry }) {
             var frm = new EntryEditorWindow(selectedEntry, startReadonly: true, Document);
-            await frm.ShowDialog(this);
+            if (await frm.ShowDialog<bool>(this)) {
+                selectedEntry.Fields.Clear();
+                selectedEntry.Fields.AddRange(frm.Entry.Fields);
+                ReplenishEntries();
+            }
         }
     }
 
@@ -609,11 +619,7 @@ internal partial class MainWindow : Window {
     }
 
     public void lsbEntries_DoubleTapped(object? sender, TappedEventArgs e) {
-        if (Settings.Current.EditableByDefault) {
-            mnuItemEdit_Click(null, null!);
-        } else {
-            mnuItemView_Click(null, null!);
-        }
+        mnuItemEditOrView_Click(null, null!);
     }
 
     #endregion
