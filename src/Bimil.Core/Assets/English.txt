@@ -267,7 +267,6 @@ aorist
 aorta
 aortal
 aoudad
-apace
 apache
 apar
 apart
@@ -1217,7 +1216,6 @@ china
 chine
 chink
 chino
-chinos
 chip
 chirk
 chirp
@@ -1683,6 +1681,7 @@ daraf
 dare
 dark
 darken
+darky
 darn
 darnel
 darner
@@ -3111,7 +3110,6 @@ hoard
 hoary
 hoax
 hobnob
-hobo
 hock
 hogan
 hoist
@@ -3361,7 +3359,7 @@ jasper
 jati
 jawan
 jawed
-jeans
+jean
 jerboa
 jerkin
 jerky
@@ -3866,7 +3864,6 @@ luau
 lucid
 luck
 lucky
-ludic
 ludo
 luge
 luger
@@ -3953,7 +3950,6 @@ manage
 manana
 manat
 mane
-manga
 mange
 manger
 mango
@@ -4251,7 +4247,6 @@ motion
 motley
 motmot
 motor
-moulin
 mound
 mount
 mourn
@@ -4265,7 +4260,6 @@ mover
 movie
 moving
 mown
-mrem
 msasa
 much
 mucin
@@ -4313,6 +4307,7 @@ mutiny
 mutism
 muton
 muzhik
+myelic
 myelin
 myoid
 myoma
@@ -4374,6 +4369,7 @@ necked
 necker
 nectar
 negate
+negro
 negus
 neigh
 nekton
@@ -4447,6 +4443,7 @@ nosy
 notary
 notate
 note
+noted
 notice
 notion
 nougat
@@ -4621,7 +4618,6 @@ owlet
 owlish
 owned
 owner
-oxalic
 oxalis
 oxbow
 oxcart
@@ -5355,7 +5351,6 @@ refute
 regale
 regard
 regent
-regift
 region
 regret
 regrow
@@ -5463,7 +5458,6 @@ revoke
 revolt
 revue
 reward
-rewind
 rewire
 rework
 rhea
@@ -5861,7 +5855,6 @@ sexy
 shad
 shade
 shaded
-shades
 shadow
 shady
 shaft
@@ -6008,7 +6001,6 @@ skid
 skier
 skim
 skimp
-skimpy
 skin
 skink
 skip
@@ -6502,7 +6494,7 @@ talent
 talk
 talon
 talus
-tamal
+tamale
 tame
 tamed
 tamely
@@ -7337,7 +7329,6 @@ wigwag
 wigwam
 wild
 wilt
-wilted
 wimp
 wince
 wincey

@@ -13,7 +13,9 @@ adison
 aditi
 adonis
 adore
+ahana
 ajay
+akari
 akira
 akiva
 alan
@@ -80,10 +82,12 @@ anisa
 anita
 aniya
 aniyah
+anora
 araya
 areli
 ares
 aric
+aris
 ariya
 ariyah
 aron
@@ -102,8 +106,11 @@ ayah
 ayan
 ayana
 ayat
+azara
 azari
 azul
+azula
+azura
 azuri
 baker
 bane
@@ -113,6 +120,7 @@ benito
 bilal
 bode
 boden
+bodi
 bowen
 cade
 caden
@@ -136,6 +144,7 @@ cedar
 celina
 celine
 cesar
+cimani
 cohen
 cole
 colin
@@ -202,6 +211,7 @@ divine
 diya
 dora
 doris
+dove
 dovid
 duke
 eboni
@@ -217,6 +227,7 @@ elara
 elena
 eleni
 elexis
+elif
 elijah
 elin
 elina
@@ -269,9 +280,11 @@ gino
 gisela
 gisele
 haden
+hadi
 hagen
 haley
 hali
+halima
 halo
 hana
 hanah
@@ -288,6 +301,7 @@ hiram
 honey
 honor
 hope
+huda
 hugo
 iker
 ilan
@@ -299,6 +313,7 @@ imari
 imogen
 inara
 inaya
+inayah
 ines
 inez
 irene
@@ -426,6 +441,7 @@ kali
 kalina
 kalob
 kamari
+kamazi
 kami
 kamila
 kamiya
@@ -491,6 +507,7 @@ lani
 laniya
 lara
 laron
+laya
 layan
 layana
 lazaro
@@ -528,6 +545,7 @@ lorena
 lori
 lotus
 love
+lowen
 loyal
 luca
 lucas
@@ -603,6 +621,7 @@ mira
 mireya
 miya
 miyah
+miyori
 mona
 monet
 monica
@@ -674,6 +693,7 @@ raniya
 raven
 ravi
 raya
+rayah
 rayan
 rebeca
 rebel
@@ -699,6 +719,7 @@ rome
 romi
 romina
 ronan
+ronen
 ronin
 rori
 rosa
@@ -710,6 +731,7 @@ royal
 ruben
 rubi
 ruger
+rumi
 sabina
 sade
 safa
@@ -736,6 +758,7 @@ sarah
 sarahi
 saray
 sarina
+saroya
 savana
 sayori
 sedona
@@ -756,6 +779,7 @@ sire
 siri
 siya
 solana
+solene
 somaya
 soraya
 soren
@@ -795,6 +819,7 @@ umar
 urijah
 vada
 valor
+vamika
 vanesa
 varun
 veda
@@ -802,9 +827,12 @@ venus
 vera
 vida
 viraj
+vito
 wade
 wiley
 winona
+xaden
+xamira
 xavi
 xena
 ximena
@@ -835,6 +863,7 @@ yurem
 yuri
 yusuf
 yuvan
+zade
 zaden
 zahara
 zahir

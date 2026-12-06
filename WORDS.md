@@ -6,22 +6,14 @@ Bimil uses list of banned words from [Banned Word List](http://www.bannedwordlis
 website. [Downloaded file](http://www.bannedwordlist.com/lists/swearWords.txt)
 is adjusted for case.
 
-~~~sh
-cat swearWords.txt | tr -d ' ' | tr -d "\r" | tr '[:upper:]' '[:lower:]' | sort | uniq > ../Bad.txt
-~~~
-
 ### WordNet
 
 Bimil uses word list extracted from [WordNet database](https://wordnet.princeton.edu/download/current-version)
-website. [Downloaded file](https://wordnetcode.princeton.edu/3.0/WNprolog-3.0.tar.gz)
+website. [Downloaded file](https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz)
 is extracted and only `data*` files are used. All unique words between 4 and 6
 characters without any consecutive repeating characters and without more than
 two consecutive consonants are then extracted.
 
-~~~sh
-egrep -v "^  " data.* | cut -d' ' -f5 | egrep "^[a-z]{4,6}$" | grep -v '\(.\)\1' | egrep -v "[^aeiou][^aeiou][^aeiouy]" | sort | uniq > ../English.tmp
-comm -23 ../English.tmp ../Bad.txt > ../English.txt
-~~~
 
 ### Popular Baby Names
 
@@ -32,10 +24,6 @@ extracted and only files from 2000 onward are used. Unique names used more than
 113 times in any given year, with length between 4 and 6 characters, and without
 any consecutive consonants or vowels, are extracted.
 
-~~~sh
-awk 'BEGIN {FS=","} {if ($3>113) print tolower($1)}' yob20*.txt | egrep "^[a-z]{4,6}$" | egrep -v "[^aeiou][^aeiou]" | egrep -v "[aeiou][aeiou]" | sort | uniq > ../Names.tmp
-comm -23 ../Names.tmp ../Bad.txt > ../Names.txt
-~~~
 
 ### Books
 
@@ -50,10 +38,6 @@ without any consecutive repeating characters, without an uppercase, and with
 more than three appearances, are extracted. It also removes some character
 combinations that might be a bit harder to pronounce.
 
-~~~sh
-cat pg30.txt | tr '[:blank:]' '\n' | egrep "^[a-z]{4,6}$" | grep -v '\(.\)\1' | egrep -v "[^aeiou][^aeiou][^aeiouy]" | egrep -v "bd|bh|cq|hk|hn|kh|rd|est|eth|tch" | sort | uniq -c | sort -nrk1 | awk '{if ($1>3) print $2}' | sort > ../Bible.tmp
-comm -23 ../Bible.tmp ../Bad.txt > ../Bible.txt
-~~~
 
 #### William Shakespeare
 
@@ -66,10 +50,6 @@ consecutive repeating characters, without an uppercase, and with more than three
 appearances. It also removes some character combinations that might be a bit
 harder to pronounce.
 
-~~~sh
-cat pg100.txt | tr '[:blank:]' '\n' | egrep "^[a-z]{4,6}$" | grep -v '\(.\)\1' | egrep -v "[^aeiou][^aeiou][^aeiouy]" | egrep -v "bd|bh|cq|hk|hn|kh|rd|est|eth|tch" | sort | uniq -c | sort -nrk1 | awk '{if ($1>3) print $2}' | sort > ../WilliamShakespeare.tmp
-comm -23 ../WilliamShakespeare.tmp ../Bad.txt > ../WilliamShakespeare.txt
-~~~
 
 #### Jane Austen
 
@@ -82,10 +62,6 @@ consecutive repeating characters, without an uppercase, and with more than two
 appearances. It also removes some character combinations that might be a bit
 harder to pronounce.
 
-~~~sh
-cat pg31100.txt | tr '[:blank:]' '\n' | egrep "^[a-z]{4,6}$" | grep -v '\(.\)\1' | egrep -v "[^aeiou][^aeiou][^aeiouy]" | egrep -v "bd|bh|cq|hk|hn|kh|rd|est|eth|tch" | sort | uniq -c | sort -nrk1 | awk '{if ($1>2) print $2}' | sort > ../JaneAusten.tmp
-comm -23 ../JaneAusten.tmp ../Bad.txt > ../JaneAusten.txt
-~~~
 
 ### Common Passwords
 
