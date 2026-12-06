@@ -494,8 +494,8 @@ internal partial class MainWindow : Window {
 
     public void OnMenuAppOpened(object? sender, RoutedEventArgs e) {
         var app = AppAvalonia.Current!;
-        var menuItemDark = this.FindControl<MenuItem>("MenuAppDarkMode") ?? throw new InvalidOperationException("Cannot find menu item.");
-        var menuItemLight = this.FindControl<MenuItem>("MenuAppLightMode") ?? throw new InvalidOperationException("Cannot find menu item.");
+        var menuItemDark = this.FindControl<MenuItem>("mnuAppDarkMode") ?? throw new InvalidOperationException("Cannot find menu item.");
+        var menuItemLight = this.FindControl<MenuItem>("mnuAppLightMode") ?? throw new InvalidOperationException("Cannot find menu item.");
 
         if ((app.ActualThemeVariant ?? ThemeVariant.Light) == ThemeVariant.Light) {
             menuItemDark.IsVisible = true;
