@@ -80,6 +80,25 @@ internal class ThemeImageResources {
         }
     }
 
+    public static void SetImage(CommandBarButton button, string bitmapName, bool doubleScale = false) {
+        var bitmapColor = GetAssetBitmap(bitmapName, IsDarkThemeVariant, grayscale: false, doubleScale);
+        var bitmapGray = GetAssetBitmap(bitmapName, IsDarkThemeVariant, grayscale: true, doubleScale);
+
+        button.Icon ??= new Image();
+        if (button.Icon is Image image) {
+            image.Source = button.IsEnabled ? bitmapColor : bitmapGray;
+            var scaledSize = AssetSize * (doubleScale ? 2 : 1);
+            image.Height = scaledSize;
+            image.Width = scaledSize;
+            button.Height = double.NaN;
+            button.PropertyChanged += (sender, e) => {
+                if (e.Property == Button.IsEnabledProperty) {
+                    image.Source = button.IsEnabled ? bitmapColor : bitmapGray;
+                }
+            };
+        }
+    }
+
     public static void SetImage(Image image, string bitmapName, bool doubleScale = false) {
         var bitmap = GetAssetBitmap(bitmapName, IsDarkThemeVariant, doubleScale: doubleScale);
         image.Source = bitmap;
@@ -90,7 +109,7 @@ internal class ThemeImageResources {
 
     public static Bitmap GetBitmap(string bitmapName, Control control, out double scale) {
         var topWindow = TopLevel.GetTopLevel(control);
-        scale = topWindow?.RenderScaling ??  1;
+        scale = topWindow?.RenderScaling ?? 1;
         var maxSize = (int)(Math.Min(control.Bounds.Width, control.Bounds.Height) * scale);
         var bitmap = new Bitmap(AssetLoader.Open(GetAssetUri(bitmapName, IsDarkThemeVariant, maxSize)));
         Debug.WriteLine($"Loaded bitmap '{bitmapName}' with size {bitmap.PixelSize.Width}x{bitmap.PixelSize.Height} pixels.");

@@ -9,156 +9,72 @@
     Title="Bimil">
 
     <DockPanel>
-        <!-- Toolbar -->
-        <Grid Name="mnu" DockPanel.Dock="Top" ColumnDefinitions="Auto, Auto, Auto, *, Auto">
-            <Grid.Styles>
-                <Style Selector="Button">
-                    <Setter Property="Background" Value="Transparent" />
-                    <Setter Property="CornerRadius" Value="0" />
-                    <Setter Property="Height" Value="24" />
-                    <Setter Property="Width" Value="NaN" />
-                    <Setter Property="Padding" Value="2" />
+        <CommandBar Name="mnu" DefaultLabelPosition="Right" DockPanel.Dock="Top" HorizontalAlignment="Left">
+            <CommandBar.Styles>
+                <Style Selector="CommandBar MenuItem">
+                    <Setter Property="FontSize" Value="16" />
                 </Style>
-                <Style Selector="Button /template/ ContentPresenter">
-                    <Setter Property="Transitions">
-                        <Transitions>
-                            <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.13"></TransformOperationsTransition>
-                        </Transitions>
-                    </Setter>
+                <Style Selector="CommandBarButton">
+                    <Setter Property="Padding" Value="3,0,3,0" />
                 </Style>
-                <Style Selector="Button:disabled /template/ ContentPresenter">
-                    <Setter Property="Background" Value="Transparent" />
-                </Style>
-                <Style Selector="Button:pointerover /template/ ContentPresenter">
+                <Style Selector="MenuFlyoutPresenter">
                     <Setter Property="Background" Value="{DynamicResource SystemChromeMediumColor}" />
-                    <Setter Property="BorderBrush" Value="{DynamicResource SystemChromeHighColor}" />
-                    <Setter Property="BorderThickness" Value="1" />
                 </Style>
-                <Style Selector="Button:pressed /template/ ContentPresenter">
-                    <Setter Property="Padding" Value="3 3 1 1" />
-                    <Setter Property="Background" Value="Transparent" />
+                <Style Selector="CommandBar CommandBarButton">
+                    <Setter Property="Padding" Value="3" />
                 </Style>
-                <Style Selector="MenuItem.DropDown:pointerover">
-                    <Setter Property="Foreground" Value="{DynamicResource MenuTextEnabledForeground}" />
-                </Style>
-                <Style Selector="MenuItem">
-                    <Setter Property="Foreground" Value="{DynamicResource MenuTextEnabledForeground}" />
-                </Style>
-                <Style Selector="MenuItem">
-                    <Setter Property="FontSize" Value="12" />
-                </Style>
-                <Style Selector="MenuItem.DropDown">
-                    <Setter Property="FontSize" Value="8" />
-                    <Setter Property="Margin" Value="0" />
-                    <Setter Property="Padding" Value="0" />
-                </Style>
-                <Style Selector="MenuItem.DropDown:pointerover">
-                    <Setter Property="Foreground" Value="{DynamicResource MenuTextEnabledForeground}" />
-                </Style>
-                <Style Selector="Label">
-                    <Setter Property="Height" Value="24" />
-                    <Setter Property="VerticalContentAlignment" Value="Center" />
-                    <Setter Property="Foreground" Value="{DynamicResource MenuTextEnabledForeground}" />
-                </Style>
-            </Grid.Styles>
+            </CommandBar.Styles>
 
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="2">
-                <Button Name="mnuFileNew" ToolTip.Tip="New file (Ctrl+N)">
-                    <Image Name="imgMenuFileNew" Source="{Binding FileNew}" />
-                </Button>
-                <Button Name="mnuFileOpenHead" ToolTip.Tip="Open file (Ctrl+O)">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="{Binding FileOpen}" />
-                        <Menu Name="mnuFileOpenRoot">
-                            <MenuItem Header="▼" Classes="DropDown">
-                                <MenuItem Name="mnuFileOpen" Header="Open…" />
-                                <MenuItem Header="-" IsVisible="false" />
-                            </MenuItem>
-                        </Menu>
-                    </StackPanel>
-                </Button>
-                <Button Name="mnuFileSaveHead" IsEnabled="false" ToolTip.Tip="Save file (Ctrl+S)">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="{Binding FileSave}" />
-                        <Menu  Name="mnuFileSaveRoot">
-                            <MenuItem Header="▼" Classes="DropDown">
-                                <MenuItem Header="Save" Name="mnuFileSave" />
-                                <MenuItem Header="Save As…" Name="mnuFileSaveAs" />
-                            </MenuItem>
-                        </Menu>
-                    </StackPanel>
-                </Button>
-                <Button Name="mnuFilePropertiesHead" ToolTip.Tip="File properties (Alt+Enter)">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="{Binding FileEdit}" />
-                        <Menu Name="mnuFilePropertiesRoot">
-                            <MenuItem Header="▼" Classes="DropDown">
-                                <MenuItem Header="Properties…" Name="mnuFileProperties" ToolTip.Tip="Edit file properties" />
-                                <MenuItem Header="-" />
-                                <MenuItem Header="Change Password…" Name="mnuFilePropertiesPassword" ToolTip.Tip="Change file's password" />
-                                <MenuItem Header="Read-only" Name="mnuFilePropertiesReadonly" ToolTip.Tip="Controls if file is read-only or not" />
-                            </MenuItem>
-                        </Menu>
-                    </StackPanel>
-                </Button>
-            </StackPanel>
+            <CommandBarButton Name="mnuFileNew" ToolTip.Tip="New file (Ctrl+N)" />
+            <CommandBarButton Name="mnuFileOpenRoot" ToolTip.Tip="Open file (Ctrl+O)">
+                <CommandBarButton.Flyout>
+                    <MenuFlyout>
+                        <MenuItem Header="Open…" Name="mnuFileOpen" />
+                    </MenuFlyout>
+                </CommandBarButton.Flyout>
+            </CommandBarButton>
+            <CommandBarButton Name="mnuFileSaveRoot">
+                <CommandBarButton.Flyout>
+                    <MenuFlyout>
+                        <MenuItem Header="Save" Name="mnuFileSave" />
+                        <MenuItem Header="Save As…" Name="mnuFileSaveAs" />
+                    </MenuFlyout>
+                </CommandBarButton.Flyout>
+            </CommandBarButton>
+            <CommandBarButton Name="mnuFilePropertiesRoot" ToolTip.Tip="File properties (Alt+Enter)">
+                <CommandBarButton.Flyout>
+                    <MenuFlyout>
+                        <MenuItem Header="Properties…" Name="mnuFileProperties" ToolTip.Tip="Edit file properties" />
+                        <MenuItem Header="-" />
+                        <MenuItem Header="Change Password…" Name="mnuFilePropertiesPassword" ToolTip.Tip="Change file's password" />
+                        <MenuItem Header="Read-only" Name="mnuFilePropertiesReadonly" ToolTip.Tip="Controls if file is read-only or not" />
+                    </MenuFlyout>
+                </CommandBarButton.Flyout>
+            </CommandBarButton>
 
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="8 0 0 0">
-                <Button Name="mnuItemAdd" IsEnabled="false">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="{Binding ItemAdd}" />
-                        <Label>Add</Label>
-                    </StackPanel>
-                </Button>
-                <Button Name="mnuItemView" IsEnabled="false">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="{Binding ItemView}" />
-                        <Label>View</Label>
-                    </StackPanel>
-                </Button>
-                <Button Name="mnuItemEdit" IsEnabled="false">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="{Binding ItemEdit}" />
-                        <Label>Edit</Label>
-                    </StackPanel>
-                </Button>
-                <Button Name="mnuItemRemove" IsEnabled="false">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="{Binding ItemRemove}" />
-                        <Label>Remove</Label>
-                    </StackPanel>
-                </Button>
-            </StackPanel>
+            <CommandBarButton Label="Add" Name="mnuItemAdd" Margin="13,0,0,0" />
+            <CommandBarButton Label="View" Name="mnuItemView" />
+            <CommandBarButton Label="Edit" Name="mnuItemEdit" />
+            <CommandBarButton Label="Remove" Name="mnuItemRemove" />
 
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="8 0 0 0">
-                <Button Name="mnuFind" IsEnabled="false">
-                    <Image Source="{Binding Find}" />
-                </Button>
-                <Button Name="mnuPasswordGenerator">
-                    <Image Source="{Binding PasswordGenerate}" />
-                </Button>
-            </StackPanel>
+            <CommandBarButton Label="Find" Name="mnuFind" Margin="13,0,0,0" />
+            <CommandBarButton Label="Password Generator" Name="mnuPasswordGenerator" />
 
-            <StackPanel Grid.Column="4" Orientation="Horizontal" Margin="2">
-                <Button Name="mnuApp">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="{Binding App}" />
-                        <Menu Name="mnuAppRoot">
-                            <MenuItem Header="▼" Classes="DropDown">
-                                <MenuItem Header="Switch to Dark Mode" Name="mnuAppDarkMode" IsVisible="false" />
-                                <MenuItem Header="Switch to Light Mode" Name="mnuAppLightMode" IsVisible="false" />
-                                <MenuItem Header="Options…" Name="mnuAppOptions" />
-                                <MenuItem Header="-" />
-                                <MenuItem Header="Send Feedback…" Name="mnuAppFeedback" />
-                                <MenuItem Header="Check for Upgrade…" Name="mnuAppUpgrade" />
-                                <MenuItem Header="-" />
-                                <MenuItem Header="About…" Name="mnuAppAbout" />
-                            </MenuItem>
-                        </Menu>
-                    </StackPanel>
-                </Button>
-            </StackPanel>
-        </Grid>
+            <CommandBarButton Name="mnuAppRoot" Margin="13,0,0,0" HorizontalAlignment="Right">
+                <CommandBarButton.Flyout>
+                    <MenuFlyout>
+                        <MenuItem Header="Switch to Dark Mode" Name="mnuAppDarkMode" IsVisible="false" />
+                        <MenuItem Header="Switch to Light Mode" Name="mnuAppLightMode" IsVisible="false" />
+                        <MenuItem Header="Options…" Name="mnuAppOptions" />
+                        <MenuItem Header="-" />
+                        <MenuItem Header="Send Feedback…" Name="mnuAppFeedback" />
+                        <MenuItem Header="Check for Upgrade…" Name="mnuAppUpgrade" />
+                        <MenuItem Header="-" />
+                        <MenuItem Header="About…" Name="mnuAppAbout" />
+                    </MenuFlyout>
+                </CommandBarButton.Flyout>
+            </CommandBarButton>
+        </CommandBar>
 
         <!-- Main -->
         <Grid ColumnDefinitions="2*, 1*" RowDefinitions="Auto, *">

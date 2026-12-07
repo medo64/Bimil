@@ -26,16 +26,16 @@ internal partial class MainWindow : Window {
 
         ThemeImageResources.Updated += (s, e) => {
             ThemeImageResources.SetImage(mnuFileNew, "FileNew");
-            ThemeImageResources.SetImage(mnuFileOpenHead, "FileOpen");
-            ThemeImageResources.SetImage(mnuFileSaveHead, "FileSave");
-            ThemeImageResources.SetImage(mnuFilePropertiesHead, "FileEdit");
+            ThemeImageResources.SetImage(mnuFileOpenRoot, "FileOpen");
+            ThemeImageResources.SetImage(mnuFileSaveRoot, "FileSave");
+            ThemeImageResources.SetImage(mnuFilePropertiesRoot, "FileEdit");
             ThemeImageResources.SetImage(mnuItemAdd, "ItemAdd");
             ThemeImageResources.SetImage(mnuItemView, "ItemView");
             ThemeImageResources.SetImage(mnuItemEdit, "ItemEdit");
             ThemeImageResources.SetImage(mnuItemRemove, "ItemRemove");
             ThemeImageResources.SetImage(mnuFind, "Find");
             ThemeImageResources.SetImage(mnuPasswordGenerator, "PasswordGenerate");
-            ThemeImageResources.SetImage(mnuApp, "App");
+            ThemeImageResources.SetImage(mnuAppRoot, "App");
         };
         ThemeImageResources.Setup(this);
 
@@ -65,15 +65,12 @@ internal partial class MainWindow : Window {
         // attach events
         AddHandler(InputElement.KeyDownEvent, Window_KeyDown, RoutingStrategies.Tunnel);
         mnuFileNew.Click += mnuFileNew_Click;
-        mnuFileOpenHead.Click += mnuFileOpen_Click;
         mnuFileOpen.Click += mnuFileOpen_Click;
-        mnuFileOpenRoot.Opened += mnuFileOpen_SubmenuOpened;
-        mnuFileSaveHead.Click += mnuFileSave_Click;
+        mnuFileOpenRoot.Flyout?.Opened += mnuFileOpen_FlyoutOpened;
         mnuFileSave.Click += mnuFileSave_Click;
         mnuFileSaveAs.Click += mnuFileSaveAs_Click;
-        mnuFilePropertiesHead.Click += mnuFileProperties_Click;
         mnuFileProperties.Click += mnuFileProperties_Click;
-        mnuFilePropertiesRoot.Opened += mnuFileProperties_SubmenuOpened;
+        mnuFilePropertiesRoot.Flyout?.Opened += mnuFileProperties_FlyoutOpened;
         mnuFilePropertiesPassword.Click += mnuFilePropertiesPassword_Click;
         mnuFilePropertiesReadonly.Click += mnuFilePropertiesReadonly_Click;
         mnuItemAdd.Click += mnuItemAdd_Click;
@@ -82,8 +79,8 @@ internal partial class MainWindow : Window {
         mnuItemRemove.Click += mnuItemRemove_Click;
         mnuFind.Click += mnuFind_Click;
         mnuPasswordGenerator.Click += mnuPasswordGenerator_Click;
-        mnuApp.Click += mnuAppOptions_Click;
-        mnuAppRoot.Opened += mnuApp_Opened;
+        mnuAppOptions.Click += mnuAppOptions_Click;
+        mnuAppRoot.Flyout?.Opened += mnuApp_FlyoutOpened;
         mnuAppDarkMode.Click += mnuAppDarkMode_Click;
         mnuAppLightMode.Click += mnuAppLightMode_Click;
         mnuAppOptions.Click += mnuAppOptions_Click;
@@ -175,7 +172,7 @@ internal partial class MainWindow : Window {
                 break;
 
             case (KeyModifiers.Alt, Key.O):
-                ((MenuItem)mnuFileOpenRoot.Items[0]!).IsSubMenuOpen = true;
+                mnuFileOpenRoot.Flyout?.IsOpen = true;
                 break;
 
             case (KeyModifiers.Control, Key.S):
@@ -187,7 +184,7 @@ internal partial class MainWindow : Window {
                 break;
 
             case (KeyModifiers.Alt, Key.S):
-                ((MenuItem)mnuFileSaveRoot.Items[0]!).IsSubMenuOpen = true;
+                mnuFileSaveRoot.Flyout?.IsOpen = true;
                 break;
 
             case (KeyModifiers.Control, Key.V):
@@ -242,7 +239,7 @@ internal partial class MainWindow : Window {
                 break;
 
             case (KeyModifiers.None, Key.F1):
-                ((MenuItem)mnuAppRoot.Items[0]!).IsSubMenuOpen = true;
+                mnuAppRoot.Flyout?.IsOpen = true;
                 break;
 
             case (KeyModifiers.None, Key.F5):
@@ -300,25 +297,25 @@ internal partial class MainWindow : Window {
         }
     }
 
-    public void mnuFileOpen_SubmenuOpened(object? sender, RoutedEventArgs e) {
-        var root = sender as Menu ?? (sender as MenuItem)?.Parent as Menu;
-        if (root == null) { return; }
+    public void mnuFileOpen_FlyoutOpened(object? sender, EventArgs e) {
+        if (mnuFileOpenRoot.Flyout is not MenuFlyout menu) { return; }
 
-        var menu = (MenuItem)root.Items[0]!;
         for (var i = menu.Items.Count - 1; i > 1; i--) {
             menu.Items.RemoveAt(i);
         }
 
         var files = Config.Recent.Files;
-        var separatorMenuItem = (MenuItem)menu.Items[1]!;
-        separatorMenuItem.IsVisible = (files.Count > 0);
+        if (files.Count > 0) {
+            menu.Items.Add(new MenuItem { Header = "-" });
 
-        foreach (var file in files) {
-            var menuItem = new MenuItem { Header = file.Name, Tag = file };
-            menuItem.Click += (s, e) => {
-                OpenFile((FileInfo)((MenuItem)s!).Tag!, @readonly: false);
-            };
-            menu.Items.Add(menuItem);
+            foreach (var file in files) {
+                var menuItem = new MenuItem { Header = file.Name, Tag = file };
+                menuItem.Click += (s, e) => {
+                    OpenFile((FileInfo)((MenuItem)s!).Tag!, @readonly: false);
+                };
+                menu.Items.Add(menuItem);
+            }
+
         }
     }
 
@@ -390,7 +387,7 @@ internal partial class MainWindow : Window {
         }
     }
 
-    public void mnuFileProperties_SubmenuOpened(object? sender, RoutedEventArgs e) {
+    public void mnuFileProperties_FlyoutOpened(object? sender, EventArgs e) {
         mnuFilePropertiesReadonly.Header = (Document.IsReadOnly)
                                          ? "Make read/write"
                                          : "Make read-only";
@@ -505,7 +502,7 @@ internal partial class MainWindow : Window {
     }
 
 
-    public void mnuApp_Opened(object? sender, RoutedEventArgs e) {
+    public async void mnuApp_FlyoutOpened(object? sender, EventArgs e) {
         var app = AppAvalonia.Current!;
         var menuItemDark = this.FindControl<MenuItem>("mnuAppDarkMode") ?? throw new InvalidOperationException("Cannot find menu item.");
         var menuItemLight = this.FindControl<MenuItem>("mnuAppLightMode") ?? throw new InvalidOperationException("Cannot find menu item.");

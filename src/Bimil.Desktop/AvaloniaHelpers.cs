@@ -195,6 +195,12 @@ internal static class AvaloniaHelpers {
                     DisableTab(childItem);
                 }
             }
+        } else if (control is CommandBar commandBar) {
+            foreach (var child in commandBar.PrimaryCommands) {
+                if (child is CommandBarButton childItem) {
+                    DisableTab(childItem);
+                }
+            }
         }
     }
 
