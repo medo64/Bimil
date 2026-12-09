@@ -10,6 +10,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -131,7 +132,7 @@ internal static class AvaloniaHelpers {
         return $"{number} {baseText}s";
     }
 
-    public static void SetupDialog(Window window) {
+    public static void SetupDialog(Window window, Button? okButton = null, Button? cancelButton = null) {
         void CloseWindow() {
             Dispatcher.UIThread.InvokeAsync(() => {
                 window.WindowState = WindowState.Normal;
@@ -144,8 +145,16 @@ internal static class AvaloniaHelpers {
             }
         };
         window.KeyDown += (sender, e) => {
-            if ((e.Key, e.KeyModifiers) == (Key.Escape, KeyModifiers.None)) {
-                CloseWindow();
+            if ((e.KeyModifiers, e.Key) == (KeyModifiers.None, Key.Escape)) {
+                if ((cancelButton != null) && (cancelButton.IsEnabled = true)) {
+                    cancelButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                } else {
+                    CloseWindow();
+                }
+            } else if ((e.KeyModifiers, e.Key) == (KeyModifiers.None, Key.Return)) {
+                if ((okButton != null) && (okButton.IsEnabled = true)) {
+                    okButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                }
             }
         };
     }

@@ -17,7 +17,7 @@ internal partial class EntryEditorWindow : Window {
 
     public EntryEditorWindow(EntryRecord entry, bool startReadonly, Document document) {
         InitializeComponent();
-        AvaloniaHelpers.SetupDialog(this);
+        AvaloniaHelpers.SetupDialog(this, btnOk);
         AutoCloseHelper.RegisterWindow(this, btnOk_Click, btnCancel_Click);
 
         Entry = (EntryRecord)entry.Clone();

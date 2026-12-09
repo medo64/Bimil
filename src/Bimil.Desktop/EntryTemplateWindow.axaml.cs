@@ -10,7 +10,7 @@ internal partial class EntryTemplateWindow : Window {
 
     public EntryTemplateWindow() {
         InitializeComponent();
-        AvaloniaHelpers.SetupDialog(this);
+        AvaloniaHelpers.SetupDialog(this, btnOk);
         AutoCloseHelper.RegisterWindow(this, btnOk_Click, btnCancel_Click);
 
         cmbTemplates.Items.Add(new ItemEnvelope(
