@@ -476,7 +476,7 @@ internal partial class MainWindow : Window {
     }
 
     public async void mnuItemEdit_Click(object? sender, RoutedEventArgs e) {
-        if (!mnuItemEdit.IsEnabled || !mnuItemEdit.IsVisible) { return; }
+        if (!mnuItemEdit.IsEnabled) { return; }
 
         if (lsbEntries.SelectedItem is ListBoxItem { Tag: EntryRecord selectedEntry }) {
             var frm = new EntryEditorWindow(selectedEntry, startReadonly: false, Document);
@@ -489,7 +489,7 @@ internal partial class MainWindow : Window {
     }
 
     public async void mnuItemView_Click(object? sender, RoutedEventArgs e) {
-        if (!mnuItemView.IsEnabled || !mnuItemView.IsVisible) { return; }
+        if (!mnuItemView.IsEnabled) { return; }
 
         if (lsbEntries.SelectedItem is ListBoxItem { Tag: EntryRecord selectedEntry }) {
             var frm = new EntryEditorWindow(selectedEntry, startReadonly: true, Document);
@@ -641,9 +641,11 @@ internal partial class MainWindow : Window {
 
     public void lsbEntries_SelectionChanged(object? sender, SelectionChangedEventArgs e) {
         var selectedEntry = (lsbEntries.SelectedItem as ListBoxItem)?.Tag as EntryRecord;
-        mnuItemView.IsEnabled = (selectedEntry != null);
-        mnuItemEdit.IsEnabled = (selectedEntry != null) && !Document.IsReadOnly;
-        mnuItemRemove.IsEnabled = (selectedEntry != null);
+        var isViewable = (selectedEntry != null);
+        var isEditable = isViewable && Settings.Current.EditableByDefault && !Document.IsReadOnly;
+        mnuItemView.IsEnabled = isViewable;
+        mnuItemEdit.IsEnabled = isEditable;
+        mnuItemRemove.IsEnabled = isViewable;
     }
 
     public void lsbEntries_DoubleTapped(object? sender, TappedEventArgs e) {
@@ -662,14 +664,16 @@ internal partial class MainWindow : Window {
         }
 
         var isReadWrite = !(Document?.IsReadOnly ?? true);
+        var isEditable = Settings.Current.EditableByDefault && isReadWrite;
         mnuFileSave.IsEnabled = true;
         mnuFileProperties.IsEnabled = true;
         mnuFilePropertiesPassword.IsEnabled = isReadWrite;
-        mnuItemAdd.IsEnabled = true && isReadWrite;
-        mnuItemView.IsEnabled = false;  // will enable when item is selected
+        mnuItemAdd.IsEnabled = isReadWrite;
+        mnuItemView.IsVisible = !isEditable;
+        mnuItemView.IsEnabled = false;
+        mnuItemEdit.IsVisible = isEditable;
         mnuItemEdit.IsEnabled = false;
         mnuItemRemove.IsEnabled = false;
-        mnuFind.IsEnabled = true;
 
         txtFilter.IsVisible = true;
         cmbGroups.IsVisible = true;
