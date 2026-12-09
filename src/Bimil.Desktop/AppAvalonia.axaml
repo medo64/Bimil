@@ -14,6 +14,18 @@
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
+        <Style Selector="SplitButton">
+            <Setter Property="Width" Value="162" />
+            <Setter Property="Height" Value="33" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="SplitButton /template/ Button#PART_SecondaryButton">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
         <Style Selector="Button /template/ ContentPresenter">
             <Setter Property="Transitions">
                 <Transitions>

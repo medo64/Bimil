@@ -11,7 +11,7 @@
 
         <DockPanel Margin="0 11 0 0" DockPanel.Dock="Bottom">
             <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Orientation="Horizontal" Spacing="7">
-                <Button Content="_Auto-type" Name="btnAutoType" HorizontalContentAlignment="Center" />
+                <SplitButton Content="_Auto-type" Name="btnAutoType" HorizontalContentAlignment="Center" />
                 <Button Content="_Fields" Name="btnFields" HorizontalContentAlignment="Center" />
                 <Button Content="_Edit" Name="btnEditable" HorizontalContentAlignment="Center" IsVisible="False" />
             </StackPanel>
