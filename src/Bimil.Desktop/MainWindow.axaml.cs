@@ -70,6 +70,7 @@ internal partial class MainWindow : Window {
         mnuFileOpenRoot.Flyout?.Opened += mnuFileOpen_FlyoutOpened;
         mnuFileSave.Click += mnuFileSave_Click;
         mnuFileSaveAs.Click += mnuFileSaveAs_Click;
+        mnuFileExport.Click += mnuFileExport_Click;
         mnuFileProperties.Click += mnuFileProperties_Click;
         mnuFilePropertiesRoot.Flyout?.Opened += mnuFileProperties_FlyoutOpened;
         mnuFilePropertiesPassword.Click += mnuFilePropertiesPassword_Click;
@@ -384,6 +385,32 @@ internal partial class MainWindow : Window {
                 Document.Save(fileInfo);
             } catch (Exception ex) {
                 MessageBox.ShowErrorDialog(this, "Save file", ex.Message);
+            }
+        }
+    }
+
+    public async void mnuFileExport_Click(object? sender, RoutedEventArgs e) {
+        if (mnuFileSave.IsEnabled == false) { return; }
+
+        var filePickerOptions = new FilePickerSaveOptions {
+            Title = "Export File",
+            FileTypeChoices = new FilePickerFileType[] {
+                new("JSON") { Patterns = [ "*.json" ], MimeTypes = [ "/*" ] }
+            },
+            DefaultExtension = ".json",
+            ShowOverwritePrompt = false,
+        };
+
+        var file = await StorageProvider.SaveFilePickerAsync(filePickerOptions);
+        if (file != null) {
+            var fileInfo = new FileInfo(Uri.UnescapeDataString(file.Path.AbsolutePath));
+            try {
+                using var sw = fileInfo.CreateText();
+                var txt = Document.ExportRecordsToJson(Document.Records, prettyPrint: true);
+                sw.Write(txt);
+                GC.Collect();  // just to remove stuff from memory, not really helping much with security
+            } catch (Exception ex) {
+                MessageBox.ShowErrorDialog(this, "Export file", ex.Message);
             }
         }
     }

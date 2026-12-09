@@ -42,6 +42,8 @@
                         <MenuFlyout>
                             <MenuItem Header="Save" Name="mnuFileSave" />
                             <MenuItem Header="Save As…" Name="mnuFileSaveAs" />
+                            <MenuItem Header="-" />
+                            <MenuItem Header="Export…" Name="mnuFileExport" />
                         </MenuFlyout>
                     </CommandBarButton.Flyout>
                 </CommandBarButton>
