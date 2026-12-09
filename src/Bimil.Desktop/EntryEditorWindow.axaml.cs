@@ -119,8 +119,10 @@ internal partial class EntryEditorWindow : Window {
         foreach (var control in PotentiallyEditableControles) {
             control.IsReadOnly = false;
         }
+
         btnEditable.IsVisible = false;
         btnFields.IsVisible = true;
+        btnOk.IsVisible = true;
     }
 
     public void btnOk_Click(object? sender, RoutedEventArgs e) {
