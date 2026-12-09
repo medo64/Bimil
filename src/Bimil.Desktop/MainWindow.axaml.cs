@@ -454,11 +454,13 @@ internal partial class MainWindow : Window {
     public async void mnuItemAdd_Click(object? sender, RoutedEventArgs e) {
         if (mnuItemAdd.IsEnabled == false) { return; }
 
-        var frm = new EntryTemplateWindow();
-        if (await frm.ShowDialog<bool>(this)) {
-            var newEntry = frm.Entry!;
-            var frm2 = new EntryEditorWindow(newEntry, startReadonly: false, Document);
-            if (await frm2.ShowDialog<bool>(this)) {
+        var frmTemplate = new EntryTemplateWindow();
+        if (await frmTemplate.ShowDialog<bool>(this)) {
+            var newEntry = frmTemplate.Entry!;
+            var frm = new EntryEditorWindow(newEntry, startReadonly: false, Document);
+            if (await frm.ShowDialog<bool>(this)) {
+                newEntry.Fields.Clear();
+                newEntry.Fields.AddRange(frm.Entry.Fields);
                 Document.Records.Add(newEntry);
                 ReplenishEntries();
             }
