@@ -46,6 +46,7 @@ internal partial class PasswordWindow : Window {
             case PasswordWindowType.Enter:
                 lblPasswordExisting.IsVisible = true;
                 txtPasswordExisting.IsVisible = true;
+                txtPasswordExisting.TextChanged += (sender, e) => { CheckPasswordIsEntered(btnOK, txtPasswordExisting); };
                 btnOK.Click += (sender, e) => {
                     ExistingPassword = txtPasswordExisting.Text ?? "";  // Text is null if not changed
                     Close();
@@ -88,9 +89,16 @@ internal partial class PasswordWindow : Window {
 
 
     private static void CheckPasswordsAreSame(Button okButton, TextBox textBox1, TextBox textBox2, Label mismatchLabel) {
-        var areSame = string.Equals(textBox1.Text ?? "", textBox2.Text ?? "", StringComparison.Ordinal);
-        okButton.IsEnabled = areSame;
+        var pass1 = textBox1.Text ?? "";
+        var pass2 =  textBox2.Text ?? "";
+        var areSame = string.Equals(pass1, pass2, StringComparison.Ordinal);
+        okButton.IsEnabled = areSame && (pass1.Length > 0);
         mismatchLabel.IsVisible = !areSame;
+    }
+
+    private static void CheckPasswordIsEntered(Button okButton, TextBox textBox) {
+        var pass = textBox.Text ?? "";
+        okButton.IsEnabled = (pass.Length > 0);
     }
 
 
