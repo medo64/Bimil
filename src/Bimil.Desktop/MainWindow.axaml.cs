@@ -301,7 +301,7 @@ internal partial class MainWindow : Window {
     public void mnuFileOpen_FlyoutOpened(object? sender, EventArgs e) {
         if (mnuFileOpenRoot.Flyout is not MenuFlyout menu) { return; }
 
-        for (var i = menu.Items.Count - 1; i > 1; i--) {
+        for (var i = menu.Items.Count - 1; i >= 1; i--) {
             menu.Items.RemoveAt(i);
         }
 
