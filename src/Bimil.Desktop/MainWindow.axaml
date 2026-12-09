@@ -9,8 +9,8 @@
     Title="Bimil">
 
     <DockPanel>
-        <CommandBar Name="mnu" DefaultLabelPosition="Right" DockPanel.Dock="Top" HorizontalAlignment="Left">
-            <CommandBar.Styles>
+        <DockPanel DockPanel.Dock="Top">
+            <DockPanel.Styles>
                 <Style Selector="CommandBar MenuItem">
                     <Setter Property="FontSize" Value="16" />
                 </Style>
@@ -23,58 +23,65 @@
                 <Style Selector="CommandBar CommandBarButton">
                     <Setter Property="Padding" Value="3" />
                 </Style>
-            </CommandBar.Styles>
+                <Style Selector="CommandBarButton">
+                    <Setter Property="HorizontalAlignment" Value="Left" />
+                </Style>
+            </DockPanel.Styles>
 
-            <CommandBarButton Name="mnuFileNew" ToolTip.Tip="New file (Ctrl+N)" />
-            <CommandBarButton Name="mnuFileOpenRoot" ToolTip.Tip="Open file (Ctrl+O)">
-                <CommandBarButton.Flyout>
-                    <MenuFlyout>
-                        <MenuItem Header="Open…" Name="mnuFileOpen" />
-                    </MenuFlyout>
-                </CommandBarButton.Flyout>
-            </CommandBarButton>
-            <CommandBarButton Name="mnuFileSaveRoot">
-                <CommandBarButton.Flyout>
-                    <MenuFlyout>
-                        <MenuItem Header="Save" Name="mnuFileSave" />
-                        <MenuItem Header="Save As…" Name="mnuFileSaveAs" />
-                    </MenuFlyout>
-                </CommandBarButton.Flyout>
-            </CommandBarButton>
-            <CommandBarButton Name="mnuFilePropertiesRoot" ToolTip.Tip="File properties (Alt+Enter)">
-                <CommandBarButton.Flyout>
-                    <MenuFlyout>
-                        <MenuItem Header="Properties…" Name="mnuFileProperties" ToolTip.Tip="Edit file properties" />
-                        <MenuItem Header="-" />
-                        <MenuItem Header="Change Password…" Name="mnuFilePropertiesPassword" ToolTip.Tip="Change file's password" />
-                        <MenuItem Header="Read-only" Name="mnuFilePropertiesReadonly" ToolTip.Tip="Controls if file is read-only or not" />
-                    </MenuFlyout>
-                </CommandBarButton.Flyout>
-            </CommandBarButton>
+            <CommandBar Name="mnu" DefaultLabelPosition="Right" DockPanel.Dock="Left">
+                <CommandBarButton Name="mnuFileNew" ToolTip.Tip="New file (Ctrl+N)" />
+                <CommandBarButton Name="mnuFileOpenRoot" ToolTip.Tip="Open file (Ctrl+O)">
+                    <CommandBarButton.Flyout>
+                        <MenuFlyout>
+                            <MenuItem Header="Open…" Name="mnuFileOpen" />
+                        </MenuFlyout>
+                    </CommandBarButton.Flyout>
+                </CommandBarButton>
+                <CommandBarButton Name="mnuFileSaveRoot">
+                    <CommandBarButton.Flyout>
+                        <MenuFlyout>
+                            <MenuItem Header="Save" Name="mnuFileSave" />
+                            <MenuItem Header="Save As…" Name="mnuFileSaveAs" />
+                        </MenuFlyout>
+                    </CommandBarButton.Flyout>
+                </CommandBarButton>
+                <CommandBarButton Name="mnuFilePropertiesRoot" ToolTip.Tip="File properties (Alt+Enter)">
+                    <CommandBarButton.Flyout>
+                        <MenuFlyout>
+                            <MenuItem Header="Properties…" Name="mnuFileProperties" ToolTip.Tip="Edit file properties" />
+                            <MenuItem Header="-" />
+                            <MenuItem Header="Change Password…" Name="mnuFilePropertiesPassword" ToolTip.Tip="Change file's password" />
+                            <MenuItem Header="Read-only" Name="mnuFilePropertiesReadonly" ToolTip.Tip="Controls if file is read-only or not" />
+                        </MenuFlyout>
+                    </CommandBarButton.Flyout>
+                </CommandBarButton>
 
-            <CommandBarButton Label="Add" Name="mnuItemAdd" Margin="13,0,0,0" />
-            <CommandBarButton Label="View" Name="mnuItemView" />
-            <CommandBarButton Label="Edit" Name="mnuItemEdit" />
-            <CommandBarButton Label="Remove" Name="mnuItemRemove" />
+                <CommandBarButton Label="Add" Name="mnuItemAdd" Margin="13,0,0,0" />
+                <CommandBarButton Label="View" Name="mnuItemView" />
+                <CommandBarButton Label="Edit" Name="mnuItemEdit" />
+                <CommandBarButton Label="Remove" Name="mnuItemRemove" />
 
-            <CommandBarButton Label="Find" Name="mnuFind" Margin="13,0,0,0" />
-            <CommandBarButton Label="Password Generator" Name="mnuPasswordGenerator" />
+                <CommandBarButton Label="Find" Name="mnuFind" Margin="13,0,0,0" />
+                <CommandBarButton Label="Password Generator" Name="mnuPasswordGenerator" />
+            </CommandBar>
 
-            <CommandBarButton Name="mnuAppRoot" Margin="13,0,0,0" HorizontalAlignment="Right">
-                <CommandBarButton.Flyout>
-                    <MenuFlyout>
-                        <MenuItem Header="Switch to Dark Mode" Name="mnuAppDarkMode" IsVisible="false" />
-                        <MenuItem Header="Switch to Light Mode" Name="mnuAppLightMode" IsVisible="false" />
-                        <MenuItem Header="Options…" Name="mnuAppOptions" />
-                        <MenuItem Header="-" />
-                        <MenuItem Header="Send Feedback…" Name="mnuAppFeedback" />
-                        <MenuItem Header="Check for Upgrade…" Name="mnuAppUpgrade" />
-                        <MenuItem Header="-" />
-                        <MenuItem Header="About…" Name="mnuAppAbout" />
-                    </MenuFlyout>
-                </CommandBarButton.Flyout>
-            </CommandBarButton>
-        </CommandBar>
+            <CommandBar Name="mnu2" DefaultLabelPosition="Right" DockPanel.Dock="Right">
+                <CommandBarButton Name="mnuAppRoot" Margin="13,0,0,0" HorizontalAlignment="Right">
+                    <CommandBarButton.Flyout>
+                        <MenuFlyout>
+                            <MenuItem Header="Switch to Dark Mode" Name="mnuAppDarkMode" IsVisible="false" />
+                            <MenuItem Header="Switch to Light Mode" Name="mnuAppLightMode" IsVisible="false" />
+                            <MenuItem Header="Options…" Name="mnuAppOptions" />
+                            <MenuItem Header="-" />
+                            <MenuItem Header="Send Feedback…" Name="mnuAppFeedback" />
+                            <MenuItem Header="Check for Upgrade…" Name="mnuAppUpgrade" />
+                            <MenuItem Header="-" />
+                            <MenuItem Header="About…" Name="mnuAppAbout" />
+                        </MenuFlyout>
+                    </CommandBarButton.Flyout>
+                </CommandBarButton>
+            </CommandBar>
+        </DockPanel>
 
         <!-- Main -->
         <Grid ColumnDefinitions="2*, 1*" RowDefinitions="Auto, *">

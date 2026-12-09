@@ -60,6 +60,7 @@ internal partial class MainWindow : Window {
 
         // State update
         AvaloniaHelpers.DisableTab(mnu);
+        AvaloniaHelpers.DisableTab(mnu2);
         ReplenishDocument();
 
         // attach events
